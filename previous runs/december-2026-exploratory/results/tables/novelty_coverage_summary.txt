@@ -1,0 +1,17 @@
+=== Novelty (jobs 09/10): predictor quality and block-selection rules, Llama-2-7B ===
+recall@0.4: share of the truly most important 40% blocks that the predictor also picks.
+kept: share of blocks kept (cost). coverage: share of the REAL attention inside the kept blocks (quality).
+
+predictor          JENGA_PRED  recall@0.4  SmoothL1  params (M)  best possible coverage @0.4
+-----------------  ----------  ----------  --------  ----------  ---------------------------
+authors-predictor  base        0.381       0.0468    34.4        0.464                      
+(saved blythe/results/novelty_predictor.csv)
+
+predictor          rule      kept   coverage  coverage per kept
+-----------------  --------  -----  --------  -----------------
+authors-predictor  fixed     0.391  0.386     0.99             
+authors-predictor  gradual   0.396  0.390     0.99             
+authors-predictor  linear    0.392  0.386     0.99             
+authors-predictor  adaptive  0.440  0.437     0.99             
+(saved blythe/results/novelty_coverage.csv)
+

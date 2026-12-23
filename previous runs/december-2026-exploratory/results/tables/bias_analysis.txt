@@ -1,0 +1,60 @@
+$CLUSTER_HOME/venvs/jenga/lib/python3.10/site-packages/torch/cuda/__init__.py:51: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+CSV,folder,total_M,weights_M,biases_M,q1_mean,k1_mean,q2_mean,k2_mean,layers_first_layer_unpruned,biases/verdict
+== checkpoints/predictor
+   layers=32  input size=8192  dtypes=['bfloat16']  tensors=384
+   weights=34.22M  biases=0.172M  other={}  TOTAL=34.4M
+   qlinear1     5.80M  (16.9%)
+   qlinear2     1.91M  ( 5.5%)
+   qlinear3    10.46M  (30.4%)
+   klinear1     4.38M  (12.7%)
+   klinear2     1.45M  ( 4.2%)
+   klinear3    10.40M  (30.2%)
+   layer   q1    q2   k1    k2   params/layer (formula, weights only)
+       0    2  2691    1  2626   0.71M
+       1    2  2652    4  2509   0.73M
+      15    3  2589    2  2592   0.72M
+      16    1  2429    2  2544   0.67M
+      30    1  2596    1  2478   0.67M
+      31  198  2599  192  2585   4.87M
+   q1 min/mean/max = 1/22.1/198   k1 = 1/16.7/192   q2 mean = 2552   k2 mean = 2539
+   layers whose first hidden layer is still 128 (never pruned): 1 of 32
+   biases:  name        max|b|    mean|b|   frac<0   default-init bound 1/sqrt(fan_in before pruning)
+            qlinear1     0.0078    0.0013    0.81   0.0110
+            qlinear2     0.0017    0.0001    0.55   0.0884
+            qlinear3     0.0014    0.0001    0.51   0.0110
+            klinear1     0.0067    0.0014    0.79   0.0110
+            klinear2     0.0017    0.0001    0.55   0.0884
+            klinear3     0.0014    0.0001    0.51   0.0110
+            layer 15 qlinear1.bias = [0.0006, -0.0017, -0.0018]
+            layer 15 klinear1.bias = [-0.0018, -0.0001]
+   biases are nonzero
+   BIAS VERDICT B?: biases are nonzero but all inside the init range -> they barely trained; consistent with bias=True, but weak support. The controlled run is still the only real test, expect a small effect.
+      qlinear1: init bound 0.0110, reachable 0.0190; beyond init 0.0%, beyond reachable 0.0%, negative 81%
+      qlinear2: init bound 0.0884, reachable 0.0964; beyond init 0.0%, beyond reachable 0.0%, negative 55%
+      qlinear3: init bound 0.0156, reachable 0.0236; beyond init 0.0%, beyond reachable 0.0%, negative 51%
+      klinear1: init bound 0.0110, reachable 0.0190; beyond init 0.0%, beyond reachable 0.0%, negative 79%
+      klinear2: init bound 0.0884, reachable 0.0964; beyond init 0.0%, beyond reachable 0.0%, negative 55%
+      klinear3: init bound 0.0156, reachable 0.0236; beyond init 0.0%, beyond reachable 0.0%, negative 51%
+CSV,checkpoints/predictor,34.4,34.22,0.172,22.1,16.7,2552,2539,1,nonzero/B?
+== blythe/runs/llama2-4096-predictor-base-fix
+   layers=32  input size=8192  dtypes=['float32']  tensors=192
+   weights=169.64M  biases=0.000M  other={}  TOTAL=169.6M
+   qlinear1    33.55M  (19.8%)
+   qlinear2    25.64M  (15.1%)
+   qlinear3    25.64M  (15.1%)
+   klinear1    33.55M  (19.8%)
+   klinear2    25.63M  (15.1%)
+   klinear3    25.63M  (15.1%)
+   layer   q1    q2   k1    k2   params/layer (formula, weights only)
+       0  128  6316  128  6277   5.32M
+       1  128  6391  128  6276   5.34M
+      15  128  6238  128  6248   5.29M
+      16  128  6247  128  6230   5.29M
+      30  128  6240  128  6269   5.30M
+      31  128  6221  128  6281   5.30M
+   q1 min/mean/max = 128/128.0/128   k1 = 128/128.0/128   q2 mean = 6260   k2 mean = 6257
+   layers whose first hidden layer is still 128 (never pruned): 32 of 32
+   biases: NONE saved (= trained with bias=False, like the released training code)
+   BIAS VERDICT A: no bias tensors saved -> trained with bias=False; the bias hypothesis is RULED OUT for this checkpoint
+CSV,blythe/runs/llama2-4096-predictor-base-fix,169.6,169.64,0.000,128.0,128.0,6260,6257,32,none/A

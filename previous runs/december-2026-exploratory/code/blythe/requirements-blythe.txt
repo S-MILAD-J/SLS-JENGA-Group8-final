@@ -1,0 +1,27 @@
+# Pinned versions for Blythe. Same as the repo's requirements.txt, but the
+# packages the repo left open (">=") are pinned to versions from late 2024,
+# because the newest versions break this 2024 code:
+#   * numpy 2.x does not work with torch 2.1.2
+#   * datasets 4.x can no longer load the repo's local "script" dataset
+#     (RedPajama-Data-1T-Sample uses trust_remote_code)
+#   * newest peft/accelerate expect a newer torch/transformers
+# torch itself is installed in a separate step first (see 00_setup.sh).
+numpy==1.26.4
+transformers==4.45.2
+tokenizers==0.20.1
+sentencepiece>=0.1.99
+accelerate==0.34.2
+datasets==2.21.0
+peft==0.13.2
+einops>=0.7.0
+bitsandbytes==0.41.1
+scipy==1.11.4
+protobuf>=4.24.4,<5
+torchmetrics==1.4.2
+rouge_score>=0.1.2
+fire>=0.5.0
+jieba
+fuzzywuzzy
+rouge
+matplotlib
+pandas

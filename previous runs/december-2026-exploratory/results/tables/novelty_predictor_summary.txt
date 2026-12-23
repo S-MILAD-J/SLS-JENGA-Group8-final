@@ -1,0 +1,47 @@
+=== Novelty (jobs 09/10): predictor quality and block-selection rules, Llama-2-7B ===
+recall@0.4: share of the truly most important 40% blocks that the predictor also picks.
+kept: share of blocks kept (cost). coverage: share of the REAL attention inside the kept blocks (quality).
+
+predictor            JENGA_PRED  recall@0.4  SmoothL1  params (M)  best possible coverage @0.4
+-------------------  ----------  ----------  --------  ----------  ---------------------------
+authors-predictor    base        0.381       0.0468    34.4        0.464                      
+predictor-base       base        0.391       0.7228    178.2       0.464                      
+predictor-pool       pool        0.342       0.0050    109.9       0.464                      
+predictor-headw      headw       0.390       0.7228    178.2       0.464                      
+predictor-base-fix   base        0.418       0.0948    170.1       0.464                      
+predictor-pool-fix   pool        0.470       0.0042    105.1       0.464                      
+predictor-headw-fix  headw       0.466       0.0044    170.7       0.464                      
+(saved blythe/results/novelty_predictor.csv)
+
+predictor            rule      kept   coverage  coverage per kept
+-------------------  --------  -----  --------  -----------------
+authors-predictor    fixed     0.391  0.386     0.99             
+authors-predictor    gradual   0.396  0.390     0.99             
+authors-predictor    linear    0.392  0.386     0.99             
+authors-predictor    adaptive  0.440  0.437     0.99             
+predictor-base       fixed     0.391  0.393     1.01             
+predictor-base       gradual   0.396  0.398     1.01             
+predictor-base       linear    0.392  0.393     1.00             
+predictor-base       adaptive  0.418  0.420     1.00             
+predictor-pool       fixed     0.391  0.372     0.95             
+predictor-pool       gradual   0.396  0.380     0.96             
+predictor-pool       linear    0.392  0.375     0.96             
+predictor-pool       adaptive  0.797  0.780     0.98             
+predictor-headw      fixed     0.391  0.393     1.01             
+predictor-headw      gradual   0.396  0.398     1.01             
+predictor-headw      linear    0.392  0.394     1.00             
+predictor-headw      adaptive  0.418  0.420     1.00             
+predictor-base-fix   fixed     0.391  0.404     1.03             
+predictor-base-fix   gradual   0.396  0.409     1.03             
+predictor-base-fix   linear    0.392  0.406     1.04             
+predictor-base-fix   adaptive  0.702  0.711     1.01             
+predictor-pool-fix   fixed     0.391  0.424     1.09             
+predictor-pool-fix   gradual   0.396  0.429     1.08             
+predictor-pool-fix   linear    0.392  0.425     1.09             
+predictor-pool-fix   adaptive  0.797  0.812     1.02             
+predictor-headw-fix  fixed     0.391  0.423     1.08             
+predictor-headw-fix  gradual   0.396  0.430     1.09             
+predictor-headw-fix  linear    0.392  0.425     1.09             
+predictor-headw-fix  adaptive  0.797  0.811     1.02             
+(saved blythe/results/novelty_coverage.csv)
+

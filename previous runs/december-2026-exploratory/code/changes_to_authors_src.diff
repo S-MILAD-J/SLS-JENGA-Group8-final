@@ -1,0 +1,503 @@
+diff -ruN authors/src/experiment/ablation/predictor/llama_rp.py final/src/experiment/ablation/predictor/llama_rp.py
+--- authors/src/experiment/ablation/predictor/llama_rp.py	2026-12-12 20:24:22.058316218 +0000
++++ final/src/experiment/ablation/predictor/llama_rp.py	2026-12-12 16:19:21.982390057 +0000
+@@ -129,7 +129,7 @@
+     data_collator = DataCollatorForLanguageModeling(tokenizer=tokenizer, mlm=False)
+     
+     for n, p in model.named_parameters():
+-        if 'predictor.klinear' in n or 'predictor.qlinear' in n:
++        if 'predictor.klinear' in n or 'predictor.qlinear' in n or 'predictor.head_w' in n:  # NOVELTY P2: also train head_w
+             p.requires_grad = True
+             # torch.nn.init.xavier_uniform_(p)
+         else:
+diff -ruN authors/src/experiment/ablation/predictor/opt_rp.py final/src/experiment/ablation/predictor/opt_rp.py
+--- authors/src/experiment/ablation/predictor/opt_rp.py	2026-12-12 20:24:22.058364383 +0000
++++ final/src/experiment/ablation/predictor/opt_rp.py	2026-12-12 16:19:21.982306083 +0000
+@@ -137,7 +137,7 @@
+     data_collator = DataCollatorForLanguageModeling(tokenizer=tokenizer, mlm=False)
+     
+     for n, p in model.named_parameters():
+-        if 'predictor.klinear' in n or 'predictor.qlinear' in n:
++        if 'predictor.klinear' in n or 'predictor.qlinear' in n or 'predictor.head_w' in n:  # NOVELTY P2: also train head_w
+             p.requires_grad = True
+             # torch.nn.init.xavier_uniform_(p)
+         else:
+diff -ruN authors/src/jenga/models/modeling_llama.py final/src/jenga/models/modeling_llama.py
+--- authors/src/jenga/models/modeling_llama.py	2026-12-12 20:24:22.058489248 +0000
++++ final/src/jenga/models/modeling_llama.py	2026-12-12 16:19:21.983806361 +0000
+@@ -18,6 +18,8 @@
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+ import math
++
++from jenga.novelty import choose_num_blocks, log_kept
+ from typing import List, Optional, Tuple, Union
+ 
+ import torch
+@@ -538,7 +540,12 @@
+                 if self.layer_idx < 15:
+                     q_len_now = sum_q.size(1)
+                 else:
+-                    q_len_now = int(sum_q.size(1) * self.config.sparse)
++                    # NOVELTY (ideas 2 and 3): the number of kept blocks is chosen by
++                    # src/jenga/novelty.py according to JENGA_MODE.
++                    # JENGA_MODE=fixed (the default) gives exactly the original line:
++                    #     q_len_now = int(sum_q.size(1) * self.config.sparse)
++                    q_len_now = choose_num_blocks(sum_q, self.layer_idx, self.config.sparse)
++                    log_kept(self.layer_idx, q_len_now, sum_q.size(1))
+                                     
+                 _, idx = torch.topk(sum_q, q_len_now, largest=True, dim=-1)
+                 idx = idx.sort().values
+diff -ruN authors/src/jenga/models/modeling_llama_train_predictor.py final/src/jenga/models/modeling_llama_train_predictor.py
+--- authors/src/jenga/models/modeling_llama_train_predictor.py	2026-12-12 20:24:22.058661726 +0000
++++ final/src/jenga/models/modeling_llama_train_predictor.py	2026-12-12 16:19:21.983460969 +0000
+@@ -507,7 +507,16 @@
+         # flash_attn<2.1 generates top-left aligned causal mask, while what is needed here is bottom-right alignement, that was made default for flash_attn>=2.1. This attribute is used to handle this difference. Reference: https://github.com/Dao-AILab/flash-attention/releases/tag/v2.1.0.
+         # Beware that with flash_attn<2.1, using q_seqlen != k_seqlen (except for the case q_seqlen == 1) produces a wrong mask (top-left).
+         self._flash_attn_uses_top_left_mask = not is_flash_attn_greater_or_equal_2_10()
+-        self.predictor = PrunableAttnPredictor(dim=int(config.hidden_size/config.num_attention_heads), hidden_dim=128, n_head=config.num_attention_heads)
++        # NOVELTY: if config.predictor_layers is set (a trained, pruned predictor is being loaded,
++        # e.g. by blythe/tools/eval_predictor_recall.py), build the predictor with the pruned sizes.
++        # When training from scratch it is not set, so this behaves exactly like the original.
++        layers_cfg = getattr(config, "predictor_layers", None)
++        pcfg = {}
++        if layers_cfg is not None and layer_idx is not None and layers_cfg[layer_idx] is not None:
++            pcfg = layers_cfg[layer_idx]
++        self.predictor = PrunableAttnPredictor(dim=int(config.hidden_size/config.num_attention_heads), hidden_dim=128, n_head=config.num_attention_heads,
++                                               q1_outdim=pcfg.get("q1_outdim"), q2_outdim=pcfg.get("q2_outdim"),
++                                               k1_outdim=pcfg.get("k1_outdim"), k2_outdim=pcfg.get("k2_outdim"))
+ 
+     def forward(
+         self,
+diff -ruN authors/src/jenga/models/modeling_opt.py final/src/jenga/models/modeling_opt.py
+--- authors/src/jenga/models/modeling_opt.py	2026-12-12 20:24:22.058977548 +0000
++++ final/src/jenga/models/modeling_opt.py	2026-12-12 16:19:21.983704358 +0000
+@@ -135,7 +135,18 @@
+         self.v_proj = nn.Linear(self.embed_dim, self.embed_dim, bias=self.enable_bias)
+         self.q_proj = nn.Linear(self.embed_dim, self.embed_dim, bias=self.enable_bias)
+         self.out_proj = nn.Linear(self.embed_dim, self.embed_dim, bias=self.enable_bias)
+-        self.predictor = PrunableAttnPredictorInfer(dim=int(config.hidden_size/config.num_attention_heads), hidden_dim=128, n_head=config.num_attention_heads)
++        # NOVELTY (idea 5): if a trained predictor was loaded, build each layer's predictor with
++        # the sizes it had after pruning (same idea as modeling_llama.py line 393). Otherwise keep
++        # the original default sizes (random predictor, as in the original repo).
++        layers_cfg = getattr(config, "predictor_layers", None)
++        pcfg = {}
++        if layers_cfg is not None and layer_idx is not None and layers_cfg[layer_idx] is not None:
++            pcfg = layers_cfg[layer_idx]
++        self.predictor = PrunableAttnPredictorInfer(dim=int(config.hidden_size/config.num_attention_heads), hidden_dim=128, n_head=config.num_attention_heads,
++                                                    q1_outdim=pcfg.get("q1_outdim"),
++                                                    q2_outdim=pcfg.get("q2_outdim"),
++                                                    k1_outdim=pcfg.get("k1_outdim"),
++                                                    k2_outdim=pcfg.get("k2_outdim"))
+     def _shape(self, tensor: torch.Tensor, seq_len: int, bsz: int):
+         return tensor.view(bsz, seq_len, self.num_heads, self.head_dim).transpose(1, 2).contiguous()
+ 
+diff -ruN authors/src/jenga/models/predictor.py final/src/jenga/models/predictor.py
+--- authors/src/jenga/models/predictor.py	2026-12-12 20:24:22.059093930 +0000
++++ final/src/jenga/models/predictor.py	2026-12-12 16:19:21.983619058 +0000
+@@ -1,3 +1,5 @@
++import os
++
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
+@@ -68,6 +70,17 @@
+         self.dim = dim
+         self.hidden_dim = hidden_dim
+         self.n_head = n_head
++        # NOVELTY: predictor variant, chosen with the environment variable JENGA_PRED
++        #   base  = original predictor
++        #   pool  = P1, smaller input (mean of the 64 tokens in a block)
++        #   headw = P2, learnable weight per head
++        # It MUST be the same when the predictor is trained and when it is used.
++        self.pred_mode = os.environ.get("JENGA_PRED", "base")
++        if self.pred_mode not in ("base", "pool", "headw"):
++            raise ValueError(f"Unknown JENGA_PRED: {self.pred_mode}")
++        in_dim = dim if self.pred_mode == "pool" else dim*64
++        if self.pred_mode == "headw":
++            self.head_w = nn.Parameter(torch.ones(n_head))
+         
+         # 若传入 q1_outdim 等为 None，表示尚未剪枝，初始化为默认形状
+         q1_out = q1_outdim if q1_outdim is not None else hidden_dim
+@@ -76,12 +89,12 @@
+         k2_out = k2_outdim if k2_outdim is not None else (dim * 64)
+ 
+         # ============== Q 路径 ==============
+-        self.qlinear1 = nn.Linear(dim*64, q1_out,bias=False)
++        self.qlinear1 = nn.Linear(in_dim, q1_out,bias=False)
+         self.qlinear2 = nn.Linear(q1_out, q2_out,bias=False)
+         self.qlinear3 = nn.Linear(q2_out, dim,bias=False)
+ 
+         # ============== K 路径 ==============
+-        self.klinear1 = nn.Linear(dim*64, k1_out,bias=False)
++        self.klinear1 = nn.Linear(in_dim, k1_out,bias=False)
+         self.klinear2 = nn.Linear(k1_out, k2_out,bias=False)
+         self.klinear3 = nn.Linear(k2_out, dim,bias=False)
+ 
+@@ -103,10 +116,20 @@
+         其中 hidden_dim = self.dim * self.n_head (仅示例).
+         """
+         bsz, q_len, _ = hidden_states.size()
++        # NOVELTY fix: the predictor may be kept in float32 for training (see
++        # prepare_predictor_for_training in jenga/trainer/predictor_trainer.py); work in the
++        # predictor's dtype and give the result back in the model's dtype.
++        in_dtype = hidden_states.dtype
++        hidden_states = hidden_states.to(self.qlinear1.weight.dtype)
+ 
+         # 你的 reshape 逻辑 (示例)
+         hidden_states = hidden_states.view(bsz, q_len, self.n_head, -1).transpose(1, 2)
+-        hidden_states = hidden_states.reshape(bsz, self.n_head, q_len // 64, -1)
++        if self.pred_mode == "pool":
++            # NOVELTY P1: average the 64 tokens of each block -> dim numbers per block (not dim*64)
++            hidden_states = hidden_states.reshape(bsz, self.n_head, q_len // 64, 64, self.dim)
++            hidden_states = hidden_states.mean(dim=-2)
++        else:
++            hidden_states = hidden_states.reshape(bsz, self.n_head, q_len // 64, -1)
+ 
+         # ============ Q 路径 ============
+         qx1 = self.qlinear1(hidden_states)
+@@ -143,10 +166,13 @@
+ 
+         # 计算 attn
+         attn = torch.matmul(qx, kx.transpose(-1, -2))
++        # NOVELTY P2: one learnable weight per head (starts at 1 = original behaviour)
++        if self.pred_mode == "headw":
++            attn = attn * self.head_w.view(1, -1, 1, 1).to(attn.dtype)
+         attn = attn.sum(dim=1)
+ 
+         self.forward_steps += 1
+-        return attn
++        return attn.to(in_dtype)
+ 
+     def _prune_one_linear(self, linear_layer: nn.Linear, dead_count: torch.Tensor, zero_ratio_threshold: float):
+         """
+@@ -223,15 +249,24 @@
+         new_buffer = old_buffer[mask].clone().to(old_buffer.device)
+         self.register_buffer(buffer_name, new_buffer)
+ 
+-    def prune_neurons(self, step_count_threshold=100, zero_ratio_threshold=0.8):
++    def prune_neurons(self, step_count_threshold=100, zero_ratio_threshold=0.8, global_step=None, layer_name=None):
+         """
+         每到一定训练步数执行一次：对 (qlinear1, qlinear2, klinear1, klinear2) 剪枝，
+         并同步更新 dead_count_xx 的形状。
+         """
++        # NOVELTY (logging only, behaviour unchanged): forward_steps is NOT the training step.
++        # It counts predictor forward calls since the last pruning and is reset below. With
++        # gradient checkpointing every training step calls the predictor twice (forward + the
++        # recomputation in backward), so pruning at global_step 100/200/300 logs about 201/200/200.
++        # global_step (the trainer's optimizer step) is printed next to it.
++        where = f" {layer_name}" if layer_name else ""
+         if self.forward_steps < step_count_threshold:
++            print(f"[prune_neurons]{where} SKIP global_step={global_step} forward_steps={self.forward_steps}"
++                  f" < step_count_threshold={step_count_threshold}")
+             return
+ 
+-        print(f"[prune_neurons] step={self.forward_steps}, zero_ratio_thresh={zero_ratio_threshold}")
++        print(f"[prune_neurons]{where} global_step={global_step} forward_steps={self.forward_steps}"
++              f" zero_ratio_thresh={zero_ratio_threshold}")
+ 
+         # ============== Q 路径 ==============
+         # qlinear1
+@@ -298,6 +333,17 @@
+         self.dim = dim
+         self.hidden_dim = hidden_dim
+         self.n_head = n_head
++        # NOVELTY: predictor variant, chosen with the environment variable JENGA_PRED
++        #   base  = original predictor
++        #   pool  = P1, smaller input (mean of the 64 tokens in a block)
++        #   headw = P2, learnable weight per head
++        # It MUST be the same when the predictor is trained and when it is used.
++        self.pred_mode = os.environ.get("JENGA_PRED", "base")
++        if self.pred_mode not in ("base", "pool", "headw"):
++            raise ValueError(f"Unknown JENGA_PRED: {self.pred_mode}")
++        in_dim = dim if self.pred_mode == "pool" else dim*64
++        if self.pred_mode == "headw":
++            self.head_w = nn.Parameter(torch.ones(n_head))
+         
+         # 若传入 q1_outdim 等为 None，表示尚未剪枝，初始化为默认形状
+         q1_out = q1_outdim if q1_outdim is not None else hidden_dim
+@@ -306,12 +352,12 @@
+         k2_out = k2_outdim if k2_outdim is not None else (dim * 32)
+ 
+         # ============== Q 路径 ==============
+-        self.qlinear1 = nn.Linear(dim*64, q1_out)
++        self.qlinear1 = nn.Linear(in_dim, q1_out)
+         self.qlinear2 = nn.Linear(q1_out, q2_out)
+         self.qlinear3 = nn.Linear(q2_out, dim)
+ 
+         # ============== K 路径 ==============
+-        self.klinear1 = nn.Linear(dim*64, k1_out)
++        self.klinear1 = nn.Linear(in_dim, k1_out)
+         self.klinear2 = nn.Linear(k1_out, k2_out)
+         self.klinear3 = nn.Linear(k2_out, dim)
+ 
+@@ -324,7 +370,12 @@
+ 
+         # 你的 reshape 逻辑 (示例)
+         hidden_states = hidden_states.view(bsz, q_len, self.n_head, -1).transpose(1, 2)
+-        hidden_states = hidden_states.reshape(bsz, self.n_head, q_len // 64, -1)
++        if self.pred_mode == "pool":
++            # NOVELTY P1: average the 64 tokens of each block -> dim numbers per block (not dim*64)
++            hidden_states = hidden_states.reshape(bsz, self.n_head, q_len // 64, 64, self.dim)
++            hidden_states = hidden_states.mean(dim=-2)
++        else:
++            hidden_states = hidden_states.reshape(bsz, self.n_head, q_len // 64, -1)
+ 
+         # ============ Q 路径 ============
+         qx1 = self.qlinear1(hidden_states)
+@@ -346,6 +397,30 @@
+ 
+         # 计算 attn
+         attn = torch.matmul(qx, kx.transpose(-1, -2))
++        # NOVELTY P2: one learnable weight per head (starts at 1 = original behaviour)
++        if self.pred_mode == "headw":
++            attn = attn * self.head_w.view(1, -1, 1, 1)
+         attn = attn.sum(dim=1)
+ 
+         return attn
++
++
++def make_infer_predictor(old, layer_cfg=None):
++    """
++    NOVELTY (analysis fix): build a PrunableAttnPredictorInfer (the class the real Jenga model
++    uses, WITH biases) that has the same sizes as `old`. Used by blythe/tools/eval_predictor.py,
++    so that the authors' predictor.pth (which contains weights AND biases) loads completely.
++    Biases start at zero, so a predictor trained without biases behaves exactly as in training.
++    """
++    cfg = layer_cfg or {}
++    new = PrunableAttnPredictorInfer(dim=old.dim, hidden_dim=old.hidden_dim, n_head=old.n_head,
++                                     q1_outdim=cfg.get("q1_outdim", old.qlinear1.out_features),
++                                     q2_outdim=cfg.get("q2_outdim", old.qlinear2.out_features),
++                                     k1_outdim=cfg.get("k1_outdim", old.klinear1.out_features),
++                                     k2_outdim=cfg.get("k2_outdim", old.klinear2.out_features))
++    with torch.no_grad():
++        for name, t in new.named_parameters():
++            if name.endswith(".bias"):
++                t.zero_()
++    w = old.qlinear1.weight
++    return new.to(device=w.device, dtype=w.dtype)
+diff -ruN authors/src/jenga/novelty.py final/src/jenga/novelty.py
+--- authors/src/jenga/novelty.py	1970-01-01 00:00:00.000000000 +0000
++++ final/src/jenga/novelty.py	2026-12-12 16:19:21.982466631 +0000
+@@ -0,0 +1,88 @@
++"""
++novelty.py -- our changes to HOW MANY blocks Jenga keeps in each layer (ideas 2 and 3).
++
++Original Jenga (modeling_llama.py): layers 15..30 always keep the same share of the
++64-token blocks (config.sparse = 0.4). Here the share can instead depend on the layer
++(idea 2) or on the text (idea 3). Which rule is used is chosen with an environment
++variable, so the same code can run every method:
++
++    export JENGA_MODE=fixed      # original Jenga: always config.sparse (0.4)        [default]
++    export JENGA_MODE=gradual    # idea 2a: exponential decrease over the layers
++    export JENGA_MODE=linear     # idea 2b: linear decrease over the layers
++    export JENGA_MODE=adaptive   # idea 3: keep blocks until 90% of the predicted score is covered
++    export JENGA_LOG=1           # optional: print how many blocks every layer keeps
++    export JENGA_SPARSE=0.45     # optional: change the share kept by 'fixed' (default config.sparse = 0.4),
++                                 # e.g. to compare 'fixed' with 'adaptive' at the same budget (~0.44)
++
++The settings below were chosen so that gradual and linear keep on average about the
++same share as fixed (0.396 and 0.392 vs 0.391 with 64 blocks), so the comparison is fair.
++
++Used by src/jenga/models/modeling_llama.py and by blythe/tools/eval_predictor.py, so the
++experiment and the analysis use exactly the same rule.
++"""
++import math
++import os
++
++import torch
++
++MODES = ("fixed", "gradual", "linear", "adaptive")
++
++# idea 2a (gradual): ratio = R_MIN + (R_START - R_MIN) * exp(-LAM * step)
++GRADUAL_R_START, GRADUAL_R_MIN, GRADUAL_LAM = 0.7, 0.2, 0.15
++# idea 2b (linear): ratio goes in a straight line from LINEAR_R_START to LINEAR_R_MIN
++LINEAR_R_START, LINEAR_R_MIN = 0.6, 0.2
++# idea 3 (adaptive): cover ADAPTIVE_PERCENTAGE of the score, but keep between LOWER_B and UPPER_B
++ADAPTIVE_PERCENTAGE, ADAPTIVE_LOWER_B, ADAPTIVE_UPPER_B = 0.9, 0.2, 0.8
++
++
++def get_mode():
++    mode = os.environ.get("JENGA_MODE", "fixed")
++    if mode not in MODES:
++        raise ValueError(f"Unknown JENGA_MODE: {mode} (use one of {MODES})")
++    return mode
++
++
++def choose_num_blocks(sum_q, layer_idx, sparse, first_layer=15, last_layer=30, mode=None):
++    """
++    How many blocks this layer keeps (only called for layers that drop tokens).
++    sum_q : [1, n_blocks] predicted importance of every block (batch size 1, as in the repo)
++    sparse: config.sparse, the original fixed share (0.4)
++    """
++    mode = mode or get_mode()
++    n_blocks = sum_q.size(1)
++    if mode == "fixed":
++        # original Jenga (JENGA_SPARSE can override the share, for an equal-budget comparison)
++        sparse = float(os.environ.get("JENGA_SPARSE", sparse))
++        q_len_now = int(n_blocks * sparse)
++    elif mode == "gradual":
++        # idea 2a: exponential decrease
++        step = layer_idx - first_layer
++        ratio = GRADUAL_R_MIN + (GRADUAL_R_START - GRADUAL_R_MIN) * math.exp(-GRADUAL_LAM * step)
++        q_len_now = int(n_blocks * ratio)
++    elif mode == "linear":
++        # idea 2b: linear decrease
++        step = layer_idx - first_layer
++        ratio = LINEAR_R_START - (LINEAR_R_START - LINEAR_R_MIN) * step / (last_layer - first_layer)
++        q_len_now = int(n_blocks * ratio)
++    elif mode == "adaptive":
++        # idea 3: keep blocks until ADAPTIVE_PERCENTAGE of the predicted score is covered
++        sorted_scores, _ = torch.sort(sum_q, dim=-1, descending=True)
++        # predictor scores CAN be negative (its last layer has no ReLU), so clip at 0
++        sorted_scores = sorted_scores.float().clamp(min=0)
++        cum = torch.cumsum(sorted_scores, dim=-1)
++        total = cum[0, -1]
++        q_len_now = int((cum < ADAPTIVE_PERCENTAGE * total).sum() + 1)
++        min_k = int(n_blocks * ADAPTIVE_LOWER_B)
++        max_k = int(n_blocks * ADAPTIVE_UPPER_B)
++        if q_len_now < min_k:
++            q_len_now = min_k
++        elif q_len_now > max_k:
++            q_len_now = max_k
++    else:
++        raise ValueError(f"Unknown JENGA_MODE: {mode}")
++    return max(1, min(q_len_now, n_blocks))
++
++
++def log_kept(layer_idx, q_len_now, n_blocks):
++    if os.environ.get("JENGA_LOG") == "1":
++        print(f"JENGA_LOG mode={get_mode()} layer={layer_idx} kept={q_len_now} of={n_blocks}", flush=True)
+diff -ruN authors/src/jenga/ops/flash_block.py final/src/jenga/ops/flash_block.py
+--- authors/src/jenga/ops/flash_block.py	2026-12-12 20:24:22.059212870 +0000
++++ final/src/jenga/ops/flash_block.py	2026-12-12 16:19:21.982629018 +0000
+@@ -168,7 +168,7 @@
+         # 常量
+         BLOCK_M=BLOCK,
+         BLOCK_N=BLOCK,
+-        HEAD_DIM=128,  # 这里假设 HEAD_DIM=128
++        HEAD_DIM=Dq,  # FIX: was hard-coded 128 (only right for Llama-2-7B); OPT-1.3B uses 64
+         num_stages=2,  # 这里可根据需求调优
+         num_warps=4,   # 这里可根据需求调优
+     )
+diff -ruN authors/src/jenga/trainer/predictor_trainer.py final/src/jenga/trainer/predictor_trainer.py
+--- authors/src/jenga/trainer/predictor_trainer.py	2026-12-12 20:24:22.059317048 +0000
++++ final/src/jenga/trainer/predictor_trainer.py	2026-12-12 16:19:22.125634412 +0000
+@@ -51,6 +51,70 @@
+     return cfg
+ 
+ 
++
++# ---------------------------------------------------------------------------------------------
++# NOVELTY fixes for predictor training (SLS group). Two problems in the original training:
++#  1. Pruning replaces the predictor's nn.Linear layers by NEW modules, but the optimizer was
++#     built at the start and still holds the OLD parameters. So after the first pruning
++#     (step 100) the pruned layers were never updated again.
++#     -> refresh_optimizer_after_pruning() puts the new parameters into the optimizer.
++#  2. With --bf16 the whole model, including the predictor and its dead-neuron counters, is
++#     loaded in bfloat16. bf16 has only ~3 significant digits, so small Adam updates
++#     (lr 2e-5) and large counters are rounded away (head_w never left 1.0).
++#     -> prepare_predictor_for_training() keeps the trainable predictor weights and the
++#        counters in float32 (the rest of the model stays bf16).
++#  Also: head_w (idea P2) gets its own, larger learning rate (env JENGA_HEADW_LR, default 5e-3).
++# FINAL BUNDLE (12 Dec): OFF by default, so predictor training is exactly the authors' original code
++# (bugs kept, as decided for the final runs). Switch the fixes on with JENGA_PRED_FIX=1.
++# ---------------------------------------------------------------------------------------------
++def predictor_fix_enabled():
++    return os.environ.get("JENGA_PRED_FIX", "0") == "1"
++
++
++def prepare_predictor_for_training(model: nn.Module):
++    """Trainable parameters and dead-neuron counters of every PrunableAttnPredictor -> float32."""
++    n = 0
++    for module in model.modules():
++        if isinstance(module, PrunableAttnPredictor):
++            module.float()          # weights, head_w and dead_count_* buffers
++            n += 1
++    print(f"[predictor-fix] {n} predictors kept in float32 for training")
++    return n
++
++
++def build_predictor_optimizer(model: nn.Module, args):
++    """AdamW like the HF default, but head_w in its own group with its own learning rate."""
++    main, headw = [], []
++    for name, p in model.named_parameters():
++        if p.requires_grad:
++            (headw if "head_w" in name else main).append(p)
++    groups = [{"params": main, "weight_decay": args.weight_decay, "group_name": "main"}]
++    if headw:
++        groups.append({"params": headw, "weight_decay": 0.0, "group_name": "head_w",
++                       "lr": float(os.environ.get("JENGA_HEADW_LR", "5e-3"))})
++    print(f"[predictor-fix] optimizer: {len(main)} main tensors, {len(headw)} head_w tensors")
++    return torch.optim.AdamW(groups, lr=args.learning_rate, betas=(args.adam_beta1, args.adam_beta2),
++                             eps=args.adam_epsilon)
++
++
++def refresh_optimizer_after_pruning(optimizer, model: nn.Module):
++    """Drop parameters that no longer exist and add the new ones created by pruning."""
++    inner = getattr(optimizer, "optimizer", optimizer)   # accelerate wraps the torch optimizer
++    live = {id(p): p for p in model.parameters() if p.requires_grad}
++    known = set()
++    for g in inner.param_groups:
++        g["params"] = [p for p in g["params"] if id(p) in live]
++        known.update(id(p) for p in g["params"])
++    main = next((g for g in inner.param_groups if g.get("group_name", "main") == "main"), inner.param_groups[0])
++    new = [p for pid, p in live.items() if pid not in known]
++    main["params"].extend(new)
++    for p in list(inner.state.keys()):
++        if id(p) not in live:
++            del inner.state[p]
++    print(f"[predictor-fix] optimizer refreshed after pruning: {len(new)} new tensors added")
++    return len(new)
++
++
+ class PredictorTrainer(Trainer):
+     def __init__(self, orig_weight_training=False, gate_loss_scale=1.0, fix_mask_predictor=False, use_mse_loss=False, is_opt = False, *args, **kwargs):
+         super().__init__(*args, **kwargs)
+@@ -114,8 +178,19 @@
+     """
+     def __init__(self, prune_interval=100, zero_ratio_threshold=0.8, *args, **kwargs):
+         super().__init__(*args, **kwargs)
+-        self.prune_interval = prune_interval
++        # NOVELTY: JENGA_PRUNE_INTERVAL only for the quick check (job 07); the experiments keep 100
++        self.prune_interval = int(os.environ.get("JENGA_PRUNE_INTERVAL", prune_interval))
+         self.zero_ratio_threshold = zero_ratio_threshold
++        self.pred_fix = predictor_fix_enabled()
++        if self.pred_fix:
++            prepare_predictor_for_training(self.model)
++
++    def create_optimizer(self):
++        if not self.pred_fix:
++            return super().create_optimizer()
++        if self.optimizer is None:
++            self.optimizer = build_predictor_optimizer(self.model, self.args)
++        return self.optimizer
+ 
+     def compute_loss(self, model, inputs, return_outputs=False):
+         loss_tuple = super().compute_loss(model, inputs, return_outputs=True)
+@@ -125,12 +200,24 @@
+         if step > 0 and (step % self.prune_interval == 0) and step < 620:
+             times = step // self.prune_interval
+             thresh  = self.zero_ratio_threshold - (times - 1)*0.05
++            # NOVELTY (logging only): one line per call, so the log shows the training step, and
++            # whether compute_loss reached the schedule more than once for the same global_step
++            # (gradient accumulation: global_step only advances after the last micro-batch).
++            self._prune_calls = getattr(self, "_prune_calls", {})
++            self._prune_calls[step] = self._prune_calls.get(step, 0) + 1
++            print(f"[prune-schedule] global_step={step} round={times} zero_ratio_thresh={thresh:.2f} "
++                  f"call {self._prune_calls[step]} for this step "
++                  f"(gradient_accumulation_steps={self.args.gradient_accumulation_steps})")
+             for module_name, module in model.named_modules():
+                 if isinstance(module, PrunableAttnPredictor):
+                     module.prune_neurons(
+                         step_count_threshold=self.prune_interval,
+-                        zero_ratio_threshold=thresh
++                        zero_ratio_threshold=thresh,
++                        global_step=step,
++                        layer_name=module_name,
+                     )
++            if self.pred_fix and self.optimizer is not None:
++                refresh_optimizer_after_pruning(self.optimizer, model)
+         
+         if return_outputs:
+             return loss_tuple

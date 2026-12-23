@@ -1,0 +1,13 @@
+diff --git a/src/jenga/ops/flash_block.py b/src/jenga/ops/flash_block.py
+index 0c12916..9b1e9b0 100644
+--- a/src/jenga/ops/flash_block.py
++++ b/src/jenga/ops/flash_block.py
+@@ -168,7 +168,7 @@ def block_attn_pool(q: torch.Tensor, k: torch.Tensor) -> torch.Tensor:
+         # 常量
+         BLOCK_M=BLOCK,
+         BLOCK_N=BLOCK,
+-        HEAD_DIM=128,  # 这里假设 HEAD_DIM=128
++        HEAD_DIM=Dq,  # SLS-repro optional fix (OPT predictor training only): was hard-coded 128,  # 这里假设 HEAD_DIM=128
+         num_stages=2,  # 这里可根据需求调优
+         num_warps=4,   # 这里可根据需求调优
+     )

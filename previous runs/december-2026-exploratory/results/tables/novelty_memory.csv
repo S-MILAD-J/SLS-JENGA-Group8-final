@@ -1,0 +1,9 @@
+seq,rule,reserved GiB,peak alloc GiB,kept,vs fixed
+4K,fixed,28.1,27.8,0.391,-
+4K,gradual,28.1,27.8,0.396,-0.0
+4K,linear,27.9,27.8,0.392,-0.1
+4K,adaptive,28.3,28.1,0.440,+0.2
+8K,fixed,43.5,42.9,0.398,-
+8K,gradual,43.4,42.9,0.399,-0.1
+8K,linear,43.3,42.9,0.396,-0.2
+8K,adaptive,43.9,43.5,0.442,+0.4

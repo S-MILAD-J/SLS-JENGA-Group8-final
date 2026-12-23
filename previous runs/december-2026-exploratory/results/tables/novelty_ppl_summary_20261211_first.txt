@@ -1,0 +1,8 @@
+=== Novelty (job 11): Llama-2-7B fine-tuned at 8K with each rule, PG19 2M-token subset, l40 ===
+
+rule      PPL                last train loss  ms/step  peak reserved GiB (with grad. checkpointing)
+--------  -----------------  ---------------  -------  --------------------------------------------
+fixed     6.452439397588533  2.093            3738     17.3                                        
+adaptive  6.288039566236842  1.983            3834     17.3                                        
+(saved blythe/results/novelty_ppl.csv)
+

@@ -1,0 +1,123 @@
+diff --git a/src/jenga/models/predictor.py b/src/jenga/models/predictor.py
+index e351048..dae65f0 100644
+--- a/src/jenga/models/predictor.py
++++ b/src/jenga/models/predictor.py
+@@ -103,6 +103,10 @@ class PrunableAttnPredictor(nn.Module):
+         其中 hidden_dim = self.dim * self.n_head (仅示例).
+         """
+         bsz, q_len, _ = hidden_states.size()
++        # SLS-repro optional fp32 fix: compute in the predictor's dtype, return in the caller's dtype.
++        # When the fix is off predictor and model share one dtype and both casts are no-ops.
++        in_dtype = hidden_states.dtype
++        hidden_states = hidden_states.to(self.qlinear1.weight.dtype)
+ 
+         # 你的 reshape 逻辑 (示例)
+         hidden_states = hidden_states.view(bsz, q_len, self.n_head, -1).transpose(1, 2)
+@@ -146,7 +150,7 @@ class PrunableAttnPredictor(nn.Module):
+         attn = attn.sum(dim=1)
+ 
+         self.forward_steps += 1
+-        return attn
++        return attn.to(in_dtype)
+ 
+     def _prune_one_linear(self, linear_layer: nn.Linear, dead_count: torch.Tensor, zero_ratio_threshold: float):
+         """
+diff --git a/src/jenga/trainer/predictor_trainer.py b/src/jenga/trainer/predictor_trainer.py
+index a871fc5..c3bbc2a 100644
+--- a/src/jenga/trainer/predictor_trainer.py
++++ b/src/jenga/trainer/predictor_trainer.py
+@@ -51,6 +51,63 @@ def extract_pruned_config(model: nn.Module, is_opt: bool = False) -> Dict[str, A
+     return cfg
+ 
+ 
++# ---------------------------------------------------------------------------------------------
++# SLS-repro OPTIONAL predictor-training corrections (separate component, OFF by default).
++# Not used by any reproduction / PubMed / selection-policy experiment of this project.
++#   JENGA_PRED_FIX_OPTIM=1  : after each structural pruning, replace the stale parameter
++#                             references held by the optimizer with the newly created ones.
++#   JENGA_PRED_FIX_FP32=1   : keep predictor weights and dead-neuron counters in float32 while
++#                             the rest of the model stays bf16.
++#   JENGA_PRED_FIX=1        : shorthand that enables both.
++# With none of them set the trainer is byte-for-byte the authors' behaviour.
++# ---------------------------------------------------------------------------------------------
++def _flag(name):
++    return os.environ.get(name, "0") == "1"
++
++
++def predictor_fix_optim_enabled():
++    return _flag("JENGA_PRED_FIX") or _flag("JENGA_PRED_FIX_OPTIM")
++
++
++def predictor_fix_fp32_enabled():
++    return _flag("JENGA_PRED_FIX") or _flag("JENGA_PRED_FIX_FP32")
++
++
++def prepare_predictor_for_training(model: nn.Module):
++    """Trainable weights and dead-neuron counters of every PrunableAttnPredictor -> float32."""
++    n = 0
++    for module in model.modules():
++        if isinstance(module, PrunableAttnPredictor):
++            module.float()
++            n += 1
++    print(f"[predictor-fix] fp32: {n} predictors kept in float32 for training", flush=True)
++    return n
++
++
++def refresh_optimizer_after_pruning(optimizer, model: nn.Module):
++    """Drop parameters that no longer exist in the model and add the new ones created by pruning.
++
++    Adam moments of replaced tensors are discarded (the new tensors start with fresh state).
++    """
++    inner = getattr(optimizer, "optimizer", optimizer)   # accelerate wraps the torch optimizer
++    live = {id(p): p for p in model.parameters() if p.requires_grad}
++    known = set()
++    removed = 0
++    for g in inner.param_groups:
++        before = len(g["params"])
++        g["params"] = [p for p in g["params"] if id(p) in live]
++        removed += before - len(g["params"])
++        known.update(id(p) for p in g["params"])
++    new = [p for pid, p in live.items() if pid not in known]
++    inner.param_groups[0]["params"].extend(new)
++    for p in list(inner.state.keys()):
++        if id(p) not in live:
++            del inner.state[p]
++    print(f"[predictor-fix] optimizer refreshed after pruning: removed {removed} stale, added {len(new)} new tensors",
++          flush=True)
++    return len(new), removed
++
++
+ class PredictorTrainer(Trainer):
+     def __init__(self, orig_weight_training=False, gate_loss_scale=1.0, fix_mask_predictor=False, use_mse_loss=False, is_opt = False, *args, **kwargs):
+         super().__init__(*args, **kwargs)
+@@ -116,6 +173,12 @@ class DynamicPruningPredictorTrainer(PredictorTrainer):
+         super().__init__(*args, **kwargs)
+         self.prune_interval = prune_interval
+         self.zero_ratio_threshold = zero_ratio_threshold
++        self.fix_optim = predictor_fix_optim_enabled()
++        self.fix_fp32 = predictor_fix_fp32_enabled()
++        print(f"[predictor-fix] optimizer refresh={'ON' if self.fix_optim else 'OFF (authors)'}, "
++              f"fp32 predictor={'ON' if self.fix_fp32 else 'OFF (authors)'}", flush=True)
++        if self.fix_fp32:
++            prepare_predictor_for_training(self.model)
+ 
+     def compute_loss(self, model, inputs, return_outputs=False):
+         loss_tuple = super().compute_loss(model, inputs, return_outputs=True)
+@@ -125,12 +188,17 @@ class DynamicPruningPredictorTrainer(PredictorTrainer):
+         if step > 0 and (step % self.prune_interval == 0) and step < 620:
+             times = step // self.prune_interval
+             thresh  = self.zero_ratio_threshold - (times - 1)*0.05
++            # logging only: global_step is the optimizer step; PrunableAttnPredictor.forward_steps
++            # counts predictor forward calls (x2 with gradient checkpointing) and is NOT a step counter.
++            print(f"[prune-schedule] global_step={step} round={times} zero_ratio_thresh={thresh:.2f}", flush=True)
+             for module_name, module in model.named_modules():
+                 if isinstance(module, PrunableAttnPredictor):
+                     module.prune_neurons(
+                         step_count_threshold=self.prune_interval,
+                         zero_ratio_threshold=thresh
+                     )
++            if self.fix_optim and self.optimizer is not None:
++                refresh_optimizer_after_pruning(self.optimizer, model)
+         
+         if return_outputs:
+             return loss_tuple

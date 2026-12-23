@@ -1,0 +1,151 @@
+=== (a) GPU memory, 4 training steps. GiB. Ours = l40, paper repo logs = A800 80GB ===
+'reserved' = memory PyTorch held from the GPU (what the paper plots); 'peak alloc' = largest amount actually used by tensors.
+
+model     seq  method            reserved l40  peak alloc l40  reserved A800 (paper)
+--------  ---  ----------------  ------------  --------------  ---------------------
+opt-1.3b  4K   LoRA              12.8          12.7            12.8                 
+opt-1.3b  4K   LongLoRA          13.5          13.5            13.5                 
+opt-1.3b  4K   Jenga             9.0           8.8             9.0                  
+opt-1.3b  4K   LoRA/Jenga ratio  1.41x                         1.41x                
+opt-1.3b  8K   LoRA              23.0          22.9            23.0                 
+opt-1.3b  8K   LongLoRA          24.5          24.4            24.5                 
+opt-1.3b  8K   Jenga             15.0          15.0            15.0                 
+opt-1.3b  8K   LoRA/Jenga ratio  1.53x                         1.53x                
+llama2    4K   LoRA              42.0          41.7            42.0                 
+llama2    4K   LongLoRA          OOM           -               44.0                 
+llama2    4K   Jenga             28.1          27.8            28.1                 
+llama2    4K   LoRA/Jenga ratio  1.50x                         1.50x                
+llama2    8K   LoRA              OOM           -               71.4                 
+llama2    8K   LongLoRA          OOM           -               75.3                 
+llama2    8K   Jenga             43.5          42.9            43.5                 
+llama2    8K   LoRA/Jenga ratio  -                             1.64x                
+(saved blythe/results/memory.csv)
+
+=== (b) Time per fine-tuning step at 4K, milliseconds. Ours = l40 (mean of repeats), paper repo logs = A40 48GB ===
+
+model     method              ms/step l40  n steps  ms/step A40 (paper)
+--------  ------------------  -----------  -------  -------------------
+opt-1.3b  LoRA                279 ± 1      9        457                
+opt-1.3b  LongLoRA            262 ± 1      9        476                
+opt-1.3b  Jenga               257 ± 1      9        445                
+opt-1.3b  speedup LoRA/Jenga  1.08x                 1.03x              
+llama2    LoRA                1234 ± 4     9        1727               
+llama2    LongLoRA            -            0        1768               
+llama2    Jenga               1103 ± 3     9        1593               
+llama2    speedup LoRA/Jenga  1.12x                 1.08x              
+(saved blythe/results/step_time.csv)
+
+=== (c) Short OPT-1.3B fine-tune at 4K + perplexity on PG19 subset ===
+
+train method       steps    last train loss  ms/step  peak reserved GiB
+-----------------  -------  ---------------  -------  -----------------
+lora               1000     2.483            293      13.0             
+jenga              1000     3.727            272      9.5              
+jenga-trainedpred  not run  -                -        -                
+(saved blythe/results/finetune_train.csv)
+
+model        PPL (all)  PPL pos<2048  PPL pos>=2048  eval tokens
+-----------  ---------  ------------  -------------  -----------
+no-finetune  28.86      14.99         55.57          1593344    
+lora         14.66      15.09         14.24          1593344    
+jenga        32.14      17.51         59.01          1593344    
+(saved blythe/results/finetune_ppl.csv)
+
+=== Llama-2-7B authors' adapters, PG19. Ours = 2M-token subset, paper = full test set (Table 7: LoRA 6.95, Jenga 7.11 at 8K) ===
+
+adapter  PPL l40 (subset)  PPL paper log (full)
+-------  ----------------  --------------------
+lora     5.830             6.951               
+jenga    5.964             7.114               
+(saved blythe/results/ppl_llama2.csv)
+
+
+context  PPL LoRA  PPL Jenga  Jenga vs LoRA  adapter used
+-------  --------  ---------  -------------  ------------
+8K       5.830     5.964      +2.3%          rp/8k       
+10K      5.791     5.953      +2.8%          rp/10k/jenga
+12K      5.895     5.916      +0.3%          rp/12k/jenga
+14K      5.749     5.926      +3.1%          rp/14k/jenga
+16K      5.722     5.895      +3.0%          rp/16k/jenga
+(saved blythe/results/ppl_llama2_lengths.csv)
+
+=== Novelty (job 08): Jenga GPU memory on Llama-2-7B per block-selection rule, l40. GiB ===
+'fixed' = original Jenga. 'kept' = average share of blocks kept in layers 15-30.
+
+seq  rule      reserved GiB  peak alloc GiB  kept   vs fixed
+---  --------  ------------  --------------  -----  --------
+4K   fixed     28.1          27.8            0.391  -       
+4K   gradual   28.1          27.8            0.396  -0.0    
+4K   linear    27.9          27.8            0.392  -0.1    
+4K   adaptive  28.3          28.1            0.440  +0.2    
+8K   fixed     43.5          42.9            0.398  -       
+8K   gradual   43.4          42.9            0.399  -0.1    
+8K   linear    43.3          42.9            0.396  -0.2    
+8K   adaptive  43.9          43.5            0.442  +0.4    
+(saved blythe/results/novelty_memory.csv)
+
+=== Novelty (jobs 09/10): predictor quality and block-selection rules, Llama-2-7B ===
+recall@0.4: share of the truly most important 40% blocks that the predictor also picks.
+kept: share of blocks kept (cost). coverage: share of the REAL attention inside the kept blocks (quality).
+
+predictor            JENGA_PRED  recall@0.4  SmoothL1  params (M)  best possible coverage @0.4
+-------------------  ----------  ----------  --------  ----------  ---------------------------
+authors-predictor    base        0.381       0.0468    34.4        0.464                      
+predictor-base       base        0.391       0.7228    178.2       0.464                      
+predictor-pool       pool        0.342       0.0050    109.9       0.464                      
+predictor-headw      headw       0.390       0.7228    178.2       0.464                      
+predictor-base-fix   base        0.418       0.0948    170.1       0.464                      
+predictor-pool-fix   pool        0.470       0.0042    105.1       0.464                      
+predictor-headw-fix  headw       0.466       0.0044    170.7       0.464                      
+(saved blythe/results/novelty_predictor.csv)
+
+predictor            rule      kept   coverage  coverage per kept
+-------------------  --------  -----  --------  -----------------
+authors-predictor    fixed     0.391  0.386     0.99             
+authors-predictor    gradual   0.396  0.390     0.99             
+authors-predictor    linear    0.392  0.386     0.99             
+authors-predictor    adaptive  0.440  0.437     0.99             
+predictor-base       fixed     0.391  0.393     1.01             
+predictor-base       gradual   0.396  0.398     1.01             
+predictor-base       linear    0.392  0.393     1.00             
+predictor-base       adaptive  0.418  0.420     1.00             
+predictor-pool       fixed     0.391  0.372     0.95             
+predictor-pool       gradual   0.396  0.380     0.96             
+predictor-pool       linear    0.392  0.375     0.96             
+predictor-pool       adaptive  0.797  0.780     0.98             
+predictor-headw      fixed     0.391  0.393     1.01             
+predictor-headw      gradual   0.396  0.398     1.01             
+predictor-headw      linear    0.392  0.394     1.00             
+predictor-headw      adaptive  0.418  0.420     1.00             
+predictor-base-fix   fixed     0.391  0.404     1.03             
+predictor-base-fix   gradual   0.396  0.409     1.03             
+predictor-base-fix   linear    0.392  0.406     1.04             
+predictor-base-fix   adaptive  0.702  0.711     1.01             
+predictor-pool-fix   fixed     0.391  0.424     1.09             
+predictor-pool-fix   gradual   0.396  0.429     1.08             
+predictor-pool-fix   linear    0.392  0.425     1.09             
+predictor-pool-fix   adaptive  0.797  0.812     1.02             
+predictor-headw-fix  fixed     0.391  0.423     1.08             
+predictor-headw-fix  gradual   0.396  0.430     1.09             
+predictor-headw-fix  linear    0.392  0.425     1.09             
+predictor-headw-fix  adaptive  0.797  0.811     1.02             
+(saved blythe/results/novelty_coverage.csv)
+
+=== Novelty (job 11): Llama-2-7B fine-tuned at 8K with each rule, PG19 2M-token subset, l40 ===
+run names: <rule>[-s<JENGA_SPARSE>][-seed<SEED>]; no suffix = default share 0.4 and seed 42
+
+run                                   PPL                last train loss  ms/step  train time min  peak reserved GiB (with grad. checkpointing)  predictor                              
+------------------------------------  -----------------  ---------------  -------  --------------  --------------------------------------------  ---------------------------------------
+fixed                                 6.452439397588533  2.093            3738     ~24.9           17.3                                          authors (checkpoints/predictor)        
+fixed-llama2-4096-predictor-base      6.49909946024536   2.093            3805     ~25.4           17.7                                          predictor-base                         
+fixed-llama2-4096-predictor-base-fix  6.439030211958659  2.063            3830     25.6            17.7                                          llama2-4096-predictor-base-fix (170.1M)
+fixed-llama2-4096-predictor-pool      6.746214878639782  2.311            3784     ~25.2           17.5                                          predictor-pool                         
+fixed-llama2-4096-predictor-pool-fix  6.59324799703098   2.207            3744     25.1            17.6                                          llama2-4096-predictor-pool-fix (105.1M)
+fixed-s0.45                           6.366041479787465  2.087            3796     ~25.3           17.3                                          authors (checkpoints/predictor)        
+fixed-seed1                           6.470805287872829  1.899            3699     ~24.7           17.3                                          authors (checkpoints/predictor)        
+gradual                               6.436798442148633  2.041            3798     ~25.3           17.3                                          authors (checkpoints/predictor)        
+linear                                6.430718724728269  2.040            3793     ~25.3           17.3                                          authors (checkpoints/predictor)        
+adaptive                              6.288039566236842  1.983            3834     ~25.6           17.3                                          authors (checkpoints/predictor)        
+adaptive-seed1                        6.250845050728889  1.810            3801     ~25.3           17.3                                          authors (checkpoints/predictor)        
+(saved blythe/results/novelty_ppl.csv)
+

@@ -1,0 +1,12 @@
+run,PPL,last train loss,ms/step,train time min,peak reserved GiB (with grad. checkpointing),predictor
+fixed,6.452439397588533,2.093,3738,~24.9,17.3,authors (checkpoints/predictor)
+fixed-llama2-4096-predictor-base,6.49909946024536,2.093,3805,~25.4,17.7,predictor-base
+fixed-llama2-4096-predictor-base-fix,6.439030211958659,2.063,3830,25.6,17.7,llama2-4096-predictor-base-fix (170.1M)
+fixed-llama2-4096-predictor-pool,6.746214878639782,2.311,3784,~25.2,17.5,predictor-pool
+fixed-llama2-4096-predictor-pool-fix,6.59324799703098,2.207,3744,25.1,17.6,llama2-4096-predictor-pool-fix (105.1M)
+fixed-s0.45,6.366041479787465,2.087,3796,~25.3,17.3,authors (checkpoints/predictor)
+fixed-seed1,6.470805287872829,1.899,3699,~24.7,17.3,authors (checkpoints/predictor)
+gradual,6.436798442148633,2.041,3798,~25.3,17.3,authors (checkpoints/predictor)
+linear,6.430718724728269,2.040,3793,~25.3,17.3,authors (checkpoints/predictor)
+adaptive,6.288039566236842,1.983,3834,~25.6,17.3,authors (checkpoints/predictor)
+adaptive-seed1,6.250845050728889,1.810,3801,~25.3,17.3,authors (checkpoints/predictor)

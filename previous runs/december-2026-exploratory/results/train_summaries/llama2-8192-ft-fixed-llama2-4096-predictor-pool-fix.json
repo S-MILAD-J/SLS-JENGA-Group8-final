@@ -1,0 +1,19 @@
+{
+  "jenga_mode": "fixed",
+  "jenga_pred": "pool",
+  "jenga_sparse": null,
+  "seed": 42,
+  "seq_len": 8192,
+  "steps": 400,
+  "final_train_loss": 2.1717759227752684,
+  "last_logged_loss": 2.2071,
+  "mean_step_time_s": 3.7444321155548095,
+  "peak_reserved_GiB": 17.5859375,
+  "train_runtime_s": 1504.7022,
+  "predictor_path": "$JENGA_AE_DIR/blythe/runs/llama2-4096-predictor-pool-fix",
+  "predictor_pth_mtime": "2026-12-11 10:44",
+  "predictor_tensors_loaded": 192,
+  "predictor_tensors_in_file": 192,
+  "predictor_saved_params_M": 104.67,
+  "predictor_params_in_model_M": 105.09
+}

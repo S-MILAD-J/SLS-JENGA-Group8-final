@@ -1,0 +1,6 @@
+Num validation tokens: 2000000
+data path blythe/data/test_pg19_2M.bin
+base model checkpoints/llama2
+peft model blythe/runs/llama2-8192-ft-fixed-s0.45
+Using seq length 8192
+{'val_acc': 0.5808602571487427, 'val_loss': 1.8509790897369385, 'val_perplexity': 6.366041479787465, 'val_perplexity_per_chunk': tensor([6.3660])}

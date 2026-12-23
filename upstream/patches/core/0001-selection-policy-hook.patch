@@ -1,0 +1,79 @@
+diff --git a/src/jenga/models/modeling_llama.py b/src/jenga/models/modeling_llama.py
+index e30c3b7..28208dd 100644
+--- a/src/jenga/models/modeling_llama.py
++++ b/src/jenga/models/modeling_llama.py
+@@ -53,6 +53,7 @@ from transformers.utils import (
+ from transformers.models.llama.configuration_llama import LlamaConfig
+ from jenga.models.predictor import PrunableAttnPredictorInfer
+ from jenga.ops.llama_ops import PrunedLlamaMLPFunction
++from jenga import selection_hook as _jenga_selection_hook  # SLS-repro hook (see selection_hook.py)
+ 
+ logger = logging.get_logger(__name__)
+ 
+@@ -538,7 +539,8 @@ class LlamaFlashAttention2(LlamaAttention):
+                 if self.layer_idx < 15:
+                     q_len_now = sum_q.size(1)
+                 else:
+-                    q_len_now = int(sum_q.size(1) * self.config.sparse)
++                    # SLS-repro hook: default = authors' expression int(n_blocks * sparse)
++                    q_len_now = _jenga_selection_hook.num_blocks(sum_q, self.layer_idx, self.config.sparse)
+                                     
+                 _, idx = torch.topk(sum_q, q_len_now, largest=True, dim=-1)
+                 idx = idx.sort().values
+diff --git a/src/jenga/selection_hook.py b/src/jenga/selection_hook.py
+new file mode 100644
+index 0000000..175e197
+--- /dev/null
++++ b/src/jenga/selection_hook.py
+@@ -0,0 +1,51 @@
++"""
++selection_hook.py -- SLS reproduction project, compatibility hook (NOT part of the authors' release).
++
++The authors' Jenga attention (src/jenga/models/modeling_llama.py, LlamaFlashAttention2.forward)
++decides how many 64-token blocks a dropping layer (layers 15..30) keeps with
++
++    q_len_now = int(sum_q.size(1) * self.config.sparse)
++
++The patch replaces that single line with a call to `num_blocks()` below. With no policy and no
++recorder registered (the default) `num_blocks()` evaluates exactly the same expression, so the
++authors' behaviour is unchanged. The external experiment package (jrepro) can register
++
++  * a selection policy (fixed / gradual / linear / adaptive), and
++  * a retention recorder (logs the number of kept blocks per layer),
++
++without any further edit of the authors' model file.
++"""
++
++_POLICY = None
++_RECORDER = None
++
++
++def set_policy(fn):
++    """fn(sum_q, layer_idx, sparse) -> int number of blocks to keep. None restores the authors' rule."""
++    global _POLICY
++    _POLICY = fn
++
++
++def set_recorder(fn):
++    """fn(layer_idx, kept_blocks, n_blocks) -> None. None disables recording."""
++    global _RECORDER
++    _RECORDER = fn
++
++
++def get_policy():
++    return _POLICY
++
++
++def get_recorder():
++    return _RECORDER
++
++
++def num_blocks(sum_q, layer_idx, sparse):
++    n_blocks = sum_q.size(1)
++    if _POLICY is None:
++        k = int(n_blocks * sparse)          # the authors' expression, verbatim
++    else:
++        k = int(_POLICY(sum_q, layer_idx, sparse))
++    if _RECORDER is not None:
++        _RECORDER(layer_idx, k, n_blocks)
++    return k

@@ -1,0 +1,12 @@
+{
+  "jenga_mode": "fixed",
+  "jenga_pred": "base",
+  "jenga_sparse": "0.45",
+  "seed": 42,
+  "seq_len": 8192,
+  "steps": 400,
+  "final_train_loss": 2.213145527839661,
+  "last_logged_loss": 2.0867,
+  "mean_step_time_s": 3.795877833909626,
+  "peak_reserved_GiB": 17.31640625
+}

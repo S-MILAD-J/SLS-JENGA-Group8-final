@@ -1,0 +1,8 @@
+predictor,JENGA_PRED,recall@0.4,SmoothL1,params (M),best possible coverage @0.4
+authors-predictor,base,0.381,0.0468,34.4,0.464
+predictor-base,base,0.391,0.7228,178.2,0.464
+predictor-pool,pool,0.342,0.0050,109.9,0.464
+predictor-headw,headw,0.390,0.7228,178.2,0.464
+predictor-base-fix,base,0.418,0.0948,170.1,0.464
+predictor-pool-fix,pool,0.470,0.0042,105.1,0.464
+predictor-headw-fix,headw,0.466,0.0044,170.7,0.464

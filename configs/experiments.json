@@ -1,0 +1,743 @@
+{
+ "_doc": "Every proposed experiment. GPU hours are ESTIMATES derived from the previous project's job durations on the same L40 nodes (no new run has been measured). 'pilot' = 3 trials / seed 42; 'full' = 10 trials / 3 seeds.",
+ "experiments": [
+  {
+   "id": "D0",
+   "stage": "3",
+   "job": "login node",
+   "vars": "scripts/download_pubmed.py",
+   "what": "download PubMed parquet (resolved SHA)",
+   "est_gpu_hours": {
+    "pilot": 0,
+    "full": 0
+   },
+   "priority": "P0",
+   "depends_on": [],
+   "run_stage_dirs": [
+    "$DATA_ROOT/raw/pubmed/<sha>"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "D1",
+   "stage": "3",
+   "job": "00_prep_data_cpu.sbatch",
+   "vars": {},
+   "what": "PubMed + RedPajama + PG19 artefacts, both tokenizers",
+   "est_gpu_hours": {
+    "pilot": 0,
+    "full": 0
+   },
+   "priority": "P0",
+   "depends_on": [
+    "D0"
+   ],
+   "run_stage_dirs": [
+    "$DATA_ROOT/{pubmed,redpajama,pg19}"
+   ],
+   "notes": "CPU only, 2-4 CPU-hours"
+  },
+  {
+   "id": "CHK",
+   "stage": "validation",
+   "job": "02_cpu_checks_cpu.sbatch",
+   "vars": {},
+   "what": "CPU checks: upstream verification, preflight, pytest, checkpoints, data validation, shell syntax",
+   "est_gpu_hours": {
+    "pilot": 0,
+    "full": 0
+   },
+   "priority": "P0",
+   "depends_on": [
+    "D1"
+   ],
+   "run_stage_dirs": [
+    "$RESULTS_ROOT/cpu_checks"
+   ],
+   "notes": "CPU only, ~5 min"
+  },
+  {
+   "id": "SM",
+   "stage": "all",
+   "job": "01_smoke_gpu.sbatch",
+   "vars": {},
+   "what": "GPU smoke tests (smoke_* stages)",
+   "est_gpu_hours": {
+    "pilot": 1,
+    "full": 1
+   },
+   "priority": "P0",
+   "depends_on": [
+    "CHK"
+   ],
+   "run_stage_dirs": [
+    "smoke_bench",
+    "smoke_ppl",
+    "smoke_calibration",
+    "s5_smoke"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S2-V-llama-memory",
+   "stage": "2A/2B",
+   "job": "10_s2_verbatim.sbatch",
+   "vars": {
+    "PURPOSE": "memory",
+    "FAMILY": "llama"
+   },
+   "what": "authors' end2end-memory scripts unmodified, 4096+8192",
+   "est_gpu_hours": {
+    "pilot": 0.6,
+    "full": 2.0
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s2_upstream_verbatim"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S2-B-llama-memory-4096",
+   "stage": "2A/2B",
+   "job": "11_bench.sbatch",
+   "vars": {
+    "DATASET": "redpajama",
+    "PURPOSE": "memory",
+    "FAMILY": "llama",
+    "LEN": 4096
+   },
+   "what": "controlled memory benchmark, RedPajama inputs, lora/longlora/jenga",
+   "est_gpu_hours": {
+    "pilot": 0.3,
+    "full": 1.0
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s2_bench_redpajama"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S2-B-llama-memory-8192",
+   "stage": "2A/2B",
+   "job": "11_bench.sbatch",
+   "vars": {
+    "DATASET": "redpajama",
+    "PURPOSE": "memory",
+    "FAMILY": "llama",
+    "LEN": 8192
+   },
+   "what": "controlled memory benchmark, RedPajama inputs, lora/longlora/jenga",
+   "est_gpu_hours": {
+    "pilot": 0.3,
+    "full": 1.0
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s2_bench_redpajama"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S2-V-llama-time",
+   "stage": "2A/2B",
+   "job": "10_s2_verbatim.sbatch",
+   "vars": {
+    "PURPOSE": "time",
+    "FAMILY": "llama"
+   },
+   "what": "authors' end2end-time scripts unmodified, 4096+8192",
+   "est_gpu_hours": {
+    "pilot": 0.6,
+    "full": 2.0
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s2_upstream_verbatim"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S2-B-llama-time-4096",
+   "stage": "2A/2B",
+   "job": "11_bench.sbatch",
+   "vars": {
+    "DATASET": "redpajama",
+    "PURPOSE": "time",
+    "FAMILY": "llama",
+    "LEN": 4096
+   },
+   "what": "controlled time benchmark, RedPajama inputs, lora/longlora/jenga",
+   "est_gpu_hours": {
+    "pilot": 0.3,
+    "full": 1.0
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s2_bench_redpajama"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S2-B-llama-time-8192",
+   "stage": "2A/2B",
+   "job": "11_bench.sbatch",
+   "vars": {
+    "DATASET": "redpajama",
+    "PURPOSE": "time",
+    "FAMILY": "llama",
+    "LEN": 8192
+   },
+   "what": "controlled time benchmark, RedPajama inputs, lora/longlora/jenga",
+   "est_gpu_hours": {
+    "pilot": 0.3,
+    "full": 1.0
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s2_bench_redpajama"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S2-V-opt-memory",
+   "stage": "2A/2B",
+   "job": "10_s2_verbatim.sbatch",
+   "vars": {
+    "PURPOSE": "memory",
+    "FAMILY": "opt"
+   },
+   "what": "authors' end2end-memory scripts unmodified, 4096+8192",
+   "est_gpu_hours": {
+    "pilot": 0.25,
+    "full": 0.8
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s2_upstream_verbatim"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S2-B-opt-memory-4096",
+   "stage": "2A/2B",
+   "job": "11_bench.sbatch",
+   "vars": {
+    "DATASET": "redpajama",
+    "PURPOSE": "memory",
+    "FAMILY": "opt",
+    "LEN": 4096
+   },
+   "what": "controlled memory benchmark, RedPajama inputs, lora/longlora/jenga",
+   "est_gpu_hours": {
+    "pilot": 0.12,
+    "full": 0.4
+   },
+   "priority": "P2",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s2_bench_redpajama"
+   ],
+   "notes": "OPT Jenga uses the authors' random-init predictor (labelled)"
+  },
+  {
+   "id": "S2-B-opt-memory-8192",
+   "stage": "2A/2B",
+   "job": "11_bench.sbatch",
+   "vars": {
+    "DATASET": "redpajama",
+    "PURPOSE": "memory",
+    "FAMILY": "opt",
+    "LEN": 8192
+   },
+   "what": "controlled memory benchmark, RedPajama inputs, lora/longlora/jenga",
+   "est_gpu_hours": {
+    "pilot": 0.12,
+    "full": 0.4
+   },
+   "priority": "P2",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s2_bench_redpajama"
+   ],
+   "notes": "OPT Jenga uses the authors' random-init predictor (labelled)"
+  },
+  {
+   "id": "S2-V-opt-time",
+   "stage": "2A/2B",
+   "job": "10_s2_verbatim.sbatch",
+   "vars": {
+    "PURPOSE": "time",
+    "FAMILY": "opt"
+   },
+   "what": "authors' end2end-time scripts unmodified, 4096+8192",
+   "est_gpu_hours": {
+    "pilot": 0.25,
+    "full": 0.8
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s2_upstream_verbatim"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S2-B-opt-time-4096",
+   "stage": "2A/2B",
+   "job": "11_bench.sbatch",
+   "vars": {
+    "DATASET": "redpajama",
+    "PURPOSE": "time",
+    "FAMILY": "opt",
+    "LEN": 4096
+   },
+   "what": "controlled time benchmark, RedPajama inputs, lora/longlora/jenga",
+   "est_gpu_hours": {
+    "pilot": 0.12,
+    "full": 0.4
+   },
+   "priority": "P2",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s2_bench_redpajama"
+   ],
+   "notes": "OPT Jenga uses the authors' random-init predictor (labelled)"
+  },
+  {
+   "id": "S2-B-opt-time-8192",
+   "stage": "2A/2B",
+   "job": "11_bench.sbatch",
+   "vars": {
+    "DATASET": "redpajama",
+    "PURPOSE": "time",
+    "FAMILY": "opt",
+    "LEN": 8192
+   },
+   "what": "controlled time benchmark, RedPajama inputs, lora/longlora/jenga",
+   "est_gpu_hours": {
+    "pilot": 0.12,
+    "full": 0.4
+   },
+   "priority": "P2",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s2_bench_redpajama"
+   ],
+   "notes": "OPT Jenga uses the authors' random-init predictor (labelled)"
+  },
+  {
+   "id": "S2-PPL",
+   "stage": "2C",
+   "job": "12_s2_ppl_pg19.sbatch",
+   "vars": {
+    "LENGTHS": "8192"
+   },
+   "what": "PG19 2M PPL: released lora, jenga, base",
+   "est_gpu_hours": {
+    "pilot": 0.5,
+    "full": 0.5
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s2_ppl_released_pg19"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S2-PPL-ext",
+   "stage": "2C",
+   "job": "12_s2_ppl_pg19.sbatch",
+   "vars": {
+    "LENGTHS": "12288 16384",
+    "FULL": "0/1"
+   },
+   "what": "optional extra lengths / full PG19",
+   "est_gpu_hours": {
+    "pilot": 0,
+    "full": 3
+   },
+   "priority": "P3",
+   "depends_on": [
+    "S2-PPL"
+   ],
+   "run_stage_dirs": [
+    "s2_ppl_released_pg19(_full)"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S4-B-llama-memory-4096",
+   "stage": "4A/4B",
+   "job": "11_bench.sbatch",
+   "vars": {
+    "DATASET": "pubmed",
+    "PURPOSE": "memory",
+    "FAMILY": "llama",
+    "LEN": 4096
+   },
+   "what": "PubMed memory benchmark, identical tokens per trial for all methods",
+   "est_gpu_hours": {
+    "pilot": 0.3,
+    "full": 1.0
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s4_bench_pubmed"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S4-B-llama-memory-8192",
+   "stage": "4A/4B",
+   "job": "11_bench.sbatch",
+   "vars": {
+    "DATASET": "pubmed",
+    "PURPOSE": "memory",
+    "FAMILY": "llama",
+    "LEN": 8192
+   },
+   "what": "PubMed memory benchmark, identical tokens per trial for all methods",
+   "est_gpu_hours": {
+    "pilot": 0.3,
+    "full": 1.0
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s4_bench_pubmed"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S4-B-llama-time-4096",
+   "stage": "4A/4B",
+   "job": "11_bench.sbatch",
+   "vars": {
+    "DATASET": "pubmed",
+    "PURPOSE": "time",
+    "FAMILY": "llama",
+    "LEN": 4096
+   },
+   "what": "PubMed time benchmark, identical tokens per trial for all methods",
+   "est_gpu_hours": {
+    "pilot": 0.3,
+    "full": 1.0
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s4_bench_pubmed"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S4-B-llama-time-8192",
+   "stage": "4A/4B",
+   "job": "11_bench.sbatch",
+   "vars": {
+    "DATASET": "pubmed",
+    "PURPOSE": "time",
+    "FAMILY": "llama",
+    "LEN": 8192
+   },
+   "what": "PubMed time benchmark, identical tokens per trial for all methods",
+   "est_gpu_hours": {
+    "pilot": 0.3,
+    "full": 1.0
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s4_bench_pubmed"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S4-B-opt",
+   "stage": "4A/4B",
+   "job": "11_bench.sbatch",
+   "vars": {
+    "DATASET": "pubmed",
+    "FAMILY": "opt"
+   },
+   "what": "optional OPT-1.3B PubMed benchmark (4 jobs)",
+   "est_gpu_hours": {
+    "pilot": 0.5,
+    "full": 1.5
+   },
+   "priority": "P3",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s4_bench_pubmed"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S4-PPL",
+   "stage": "4C",
+   "job": "20_s4_ppl_released_pubmed.sbatch",
+   "vars": {
+    "LENGTHS": "8192"
+   },
+   "what": "cross-domain PPL of released adapters on PubMed test 2M",
+   "est_gpu_hours": {
+    "pilot": 0.5,
+    "full": 0.5
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s4_ppl_released_pubmed"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S5-CAL",
+   "stage": "5",
+   "job": "30_s5_calibrate.sbatch",
+   "vars": {
+    "SEQ": 8192
+   },
+   "what": "adaptive retention on PubMed validation -> matched fixed budget",
+   "est_gpu_hours": {
+    "pilot": 0.3,
+    "full": 0.3
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s5_calibration"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S5-FT-lora",
+   "stage": "5",
+   "job": "31_s5_finetune.sbatch",
+   "vars": {
+    "CONFIG": "lora",
+    "SEED": "42 (+1, 123 in full)"
+   },
+   "what": "400-step PubMed fine-tune: lora",
+   "est_gpu_hours": {
+    "pilot": 0.8,
+    "full": 2.4
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s5_finetune_pubmed"
+   ],
+   "notes": "one job per seed; full mode = 3 seeds"
+  },
+  {
+   "id": "S5-FT-jenga-fixed",
+   "stage": "5",
+   "job": "31_s5_finetune.sbatch",
+   "vars": {
+    "CONFIG": "jenga-fixed",
+    "SEED": "42 (+1, 123 in full)"
+   },
+   "what": "400-step PubMed fine-tune: jenga-fixed",
+   "est_gpu_hours": {
+    "pilot": 0.8,
+    "full": 2.4
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s5_finetune_pubmed"
+   ],
+   "notes": "one job per seed; full mode = 3 seeds"
+  },
+  {
+   "id": "S5-FT-jenga-adaptive",
+   "stage": "5",
+   "job": "31_s5_finetune.sbatch",
+   "vars": {
+    "CONFIG": "jenga-adaptive",
+    "SEED": "42 (+1, 123 in full)"
+   },
+   "what": "400-step PubMed fine-tune: jenga-adaptive",
+   "est_gpu_hours": {
+    "pilot": 0.8,
+    "full": 2.4
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s5_finetune_pubmed"
+   ],
+   "notes": "one job per seed; full mode = 3 seeds"
+  },
+  {
+   "id": "S5-FT-jenga-matched",
+   "stage": "5",
+   "job": "31_s5_finetune.sbatch",
+   "vars": {
+    "CONFIG": "jenga-matched",
+    "SEED": "42 (+1, 123 in full)"
+   },
+   "what": "400-step PubMed fine-tune: jenga-matched",
+   "est_gpu_hours": {
+    "pilot": 0.8,
+    "full": 2.4
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM",
+    "S5-CAL"
+   ],
+   "run_stage_dirs": [
+    "s5_finetune_pubmed"
+   ],
+   "notes": "one job per seed; full mode = 3 seeds"
+  },
+  {
+   "id": "S5-PPL",
+   "stage": "5",
+   "job": "32_s5_ppl_finetuned.sbatch",
+   "vars": {
+    "FT_JOBS": "all S5-FT jobs"
+   },
+   "what": "PPL of each fine-tuned adapter, PubMed test 2M",
+   "est_gpu_hours": {
+    "pilot": 0.7,
+    "full": 2.0
+   },
+   "priority": "P1",
+   "depends_on": [
+    "S5-FT-*"
+   ],
+   "run_stage_dirs": [
+    "s5_ppl_finetuned_pubmed"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "S5-DIAG-MLP",
+   "stage": "5 (diagnostic)",
+   "job": "41_s5_diag_dense_mlp.sbatch",
+   "vars": {
+    "CONFIGS": "fixed adaptive",
+    "SEED": 42
+   },
+   "what": "repeat Jenga fixed/adaptive fine-tuning with dense MLP backward (time-script variant) + dense PPL; explains the pilot's Jenga-fixed > base PPL",
+   "est_gpu_hours": {
+    "pilot": 1.5,
+    "full": 1.5
+   },
+   "priority": "P1",
+   "depends_on": [
+    "SM"
+   ],
+   "run_stage_dirs": [
+    "s5_diag_densemlp",
+    "s5_diag_densemlp_ppl"
+   ],
+   "notes": "added after the pilot (21 Dec)"
+  },
+  {
+   "id": "S5-FT-DENSEMLP",
+   "stage": "5",
+   "job": "42_s5_finetune_densemlp.sbatch",
+   "vars": {
+    "CONFIG": "lora|jenga-fixed|jenga-adaptive|jenga-matched",
+    "SEED": "42|1|123",
+    "SEQ": 8192
+   },
+   "what": "Stage 5 fine-tuning with Jenga's dense-MLP (time-script) variant; same as 31 otherwise. Submit with MLP=dense submit_all.sh ft",
+   "est_gpu_hours": {
+    "pilot": 2.0,
+    "full": 6.0
+   },
+   "priority": "P0",
+   "depends_on": [
+    "S5-DIAG-MLP"
+   ],
+   "run_stage_dirs": [
+    "s5_finetune_pubmed_densemlp"
+   ],
+   "notes": "added 22 Dec after the dense-MLP diagnostic (job 41)"
+  },
+  {
+   "id": "S5-PPL-DENSEMLP",
+   "stage": "5",
+   "job": "43_s5_ppl_finetuned_densemlp.sbatch",
+   "vars": {
+    "FT_JOBS": "colon-separated 42 job ids",
+    "SEQ": 8192
+   },
+   "what": "dense PPL of the dense-MLP fine-tuned adapters (PubMed test, 2M tokens)",
+   "est_gpu_hours": {
+    "pilot": 1.0,
+    "full": 2.5
+   },
+   "priority": "P0",
+   "depends_on": [
+    "S5-FT-DENSEMLP"
+   ],
+   "run_stage_dirs": [
+    "s5_ppl_finetuned_pubmed_densemlp"
+   ],
+   "notes": "added 22 Dec"
+  }
+ ]
+}
