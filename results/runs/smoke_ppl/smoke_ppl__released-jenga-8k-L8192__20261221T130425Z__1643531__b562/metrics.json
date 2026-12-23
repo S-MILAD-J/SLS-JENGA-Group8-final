@@ -1,0 +1,16 @@
+{
+  "val_loss": 2.121852159500122,
+  "ppl_authors_formula": 8.346570469105842,
+  "ppl_exp": 8.346582381920825,
+  "val_acc": 0.5318714380264282,
+  "n_windows": 11,
+  "tokens_scored": 90112,
+  "tokens_in_stream": 122880,
+  "seq_len": 8192,
+  "stride": 10240,
+  "per_part_ppl": [
+    8.346582412719727
+  ],
+  "adapter_origin": "released",
+  "adapter": "$JENGA_AE_DIR/checkpoints/peft_model/rp/8k/jenga"
+}

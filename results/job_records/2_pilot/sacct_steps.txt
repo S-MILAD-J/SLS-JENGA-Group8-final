@@ -1,0 +1,74 @@
+JobID                       JobName      State ExitCode    Elapsed     MaxRSS        NodeList 
+------------ ---------------------- ---------- -------- ---------- ---------- --------------- 
+1643637                 s2-verbatim     FAILED      1:0   00:10:03                     sea002 
+1643637.bat+                  batch     FAILED      1:0   00:10:03   3170860K          sea002 
+1643637.ext+                 extern  COMPLETED      0:0   00:10:04         4K          sea002 
+1643638                       bench  COMPLETED      0:0   00:04:21                     sea004 
+1643638.bat+                  batch  COMPLETED      0:0   00:04:21          0          sea004 
+1643638.ext+                 extern  COMPLETED      0:0   00:04:21        72K          sea004 
+1643639                       bench  COMPLETED      0:0   00:04:09                     sea004 
+1643639.bat+                  batch  COMPLETED      0:0   00:04:09          0          sea004 
+1643639.ext+                 extern  COMPLETED      0:0   00:04:09        32K          sea004 
+1643640                 s2-verbatim  COMPLETED      0:0   00:08:04                     sea008 
+1643640.bat+                  batch  COMPLETED      0:0   00:08:04   4831504K          sea008 
+1643640.ext+                 extern  COMPLETED      0:0   00:08:04        72K          sea008 
+1643641                       bench  COMPLETED      0:0   00:04:10                     sea008 
+1643641.bat+                  batch  COMPLETED      0:0   00:04:10          0          sea008 
+1643641.ext+                 extern  COMPLETED      0:0   00:04:10         4K          sea008 
+1643642                       bench  COMPLETED      0:0   00:03:30                     sea004 
+1643642.bat+                  batch  COMPLETED      0:0   00:03:30          0          sea004 
+1643642.ext+                 extern  COMPLETED      0:0   00:03:30        52K          sea004 
+1643643                 s2-verbatim  COMPLETED      0:0   00:07:06                     sea002 
+1643643.bat+                  batch  COMPLETED      0:0   00:07:06  11836396K          sea002 
+1643643.ext+                 extern  COMPLETED      0:0   00:07:06        60K          sea002 
+1643644                       bench  COMPLETED      0:0   00:02:14                     sea008 
+1643644.bat+                  batch  COMPLETED      0:0   00:02:14          0          sea008 
+1643644.ext+                 extern  COMPLETED      0:0   00:02:14        40K          sea008 
+1643645                       bench  COMPLETED      0:0   00:02:31                     sea004 
+1643645.bat+                  batch  COMPLETED      0:0   00:02:31          0          sea004 
+1643645.ext+                 extern  COMPLETED      0:0   00:02:31       100K          sea004 
+1643646                 s2-verbatim  COMPLETED      0:0   00:05:46                     sea008 
+1643646.bat+                  batch  COMPLETED      0:0   00:05:46   3570840K          sea008 
+1643646.ext+                 extern  COMPLETED      0:0   00:05:46        76K          sea008 
+1643647                       bench  COMPLETED      0:0   00:02:17                     sea004 
+1643647.bat+                  batch  COMPLETED      0:0   00:02:17          0          sea004 
+1643647.ext+                 extern  COMPLETED      0:0   00:02:17        64K          sea004 
+1643648                       bench  COMPLETED      0:0   00:02:27                     sea008 
+1643648.bat+                  batch  COMPLETED      0:0   00:02:27          0          sea008 
+1643648.ext+                 extern  COMPLETED      0:0   00:02:27        72K          sea008 
+1643649                 s2-ppl-pg19  COMPLETED      0:0   00:13:40                     sea004 
+1643649.bat+                  batch  COMPLETED      0:0   00:13:40  13720744K          sea004 
+1643649.ext+                 extern  COMPLETED      0:0   00:13:40        88K          sea004 
+1643650                       bench  COMPLETED      0:0   00:04:16                     sea001 
+1643650.bat+                  batch  COMPLETED      0:0   00:04:16          0          sea001 
+1643650.ext+                 extern  COMPLETED      0:0   00:04:16        96K          sea001 
+1643651                       bench  COMPLETED      0:0   00:03:52                     sea008 
+1643651.bat+                  batch  COMPLETED      0:0   00:03:52          0          sea008 
+1643651.ext+                 extern  COMPLETED      0:0   00:03:52       104K          sea008 
+1643652                       bench  COMPLETED      0:0   00:04:10                     sea004 
+1643652.bat+                  batch  COMPLETED      0:0   00:04:10          0          sea004 
+1643652.ext+                 extern  COMPLETED      0:0   00:04:10        92K          sea004 
+1643653                       bench  COMPLETED      0:0   00:03:25                     sea002 
+1643653.bat+                  batch  COMPLETED      0:0   00:03:25          0          sea002 
+1643653.ext+                 extern  COMPLETED      0:0   00:03:25        20K          sea002 
+1643654              s4-ppl-xdomain  COMPLETED      0:0   00:13:31                     sea008 
+1643654.bat+                  batch  COMPLETED      0:0   00:13:31  13772632K          sea008 
+1643654.ext+                 extern  COMPLETED      0:0   00:13:31        68K          sea008 
+1643655                s5-calibrate  COMPLETED      0:0   00:01:37                     sea008 
+1643655.bat+                  batch  COMPLETED      0:0   00:01:37          0          sea008 
+1643655.ext+                 extern  COMPLETED      0:0   00:01:37        64K          sea008 
+1643656                 s5-finetune  COMPLETED      0:0   00:28:58                     sea008 
+1643656.bat+                  batch  COMPLETED      0:0   00:28:58   1126672K          sea008 
+1643656.ext+                 extern  COMPLETED      0:0   00:28:58        72K          sea008 
+1643657                 s5-finetune  COMPLETED      0:0   00:25:35                     sea006 
+1643657.bat+                  batch  COMPLETED      0:0   00:25:35   1340712K          sea006 
+1643657.ext+                 extern  COMPLETED      0:0   00:25:35        36K          sea006 
+1643658                 s5-finetune  COMPLETED      0:0   00:26:09                     sea008 
+1643658.bat+                  batch  COMPLETED      0:0   00:26:09   1315452K          sea008 
+1643658.ext+                 extern  COMPLETED      0:0   00:26:09         4K          sea008 
+1643659                 s5-finetune  COMPLETED      0:0   00:26:23                     sea001 
+1643659.bat+                  batch  COMPLETED      0:0   00:26:23   1253184K          sea001 
+1643659.ext+                 extern  COMPLETED      0:0   00:26:23        76K          sea001 
+1643660                   s5-ppl-ft  COMPLETED      0:0   00:19:14                     sea002 
+1643660.bat+                  batch  COMPLETED      0:0   00:19:14  13774020K          sea002 
+1643660.ext+                 extern  COMPLETED      0:0   00:19:14        36K          sea002 

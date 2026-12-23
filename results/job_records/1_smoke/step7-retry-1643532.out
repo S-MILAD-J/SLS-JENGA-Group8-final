@@ -1,0 +1,18 @@
+JobID           JobName      State ExitCode    Elapsed     MaxRSS 
+------------ ---------- ---------- -------- ---------- ---------- 
+1643530      cpu-checks  COMPLETED      0:0   00:03:13            
+1643530.bat+      batch  COMPLETED      0:0   00:03:13          0 
+1643530.ext+     extern  COMPLETED      0:0   00:03:13          0 
+1643531       smoke-gpu  COMPLETED      0:0   00:07:28            
+1643531.bat+      batch  COMPLETED      0:0   00:07:28    869264K 
+1643531.ext+     extern  COMPLETED      0:0   00:07:28         4K 
+tar: Removing leading `/' from member names
+tar: Removing leading `/' from hard link targets
+tar: Removing leading `../' from member names
+tar: Removing leading `../' from hard link targets
+tar exit 0
+wrote $WORK_ROOT/results/smoke_results_20261221_retry.zip: 104 files, 6 large files left on the cluster, run status counts {'completed': 14}
+collect exit 0
+-rw------- 1 <user> <group> 159637 Dec 21 13:08 $WORK_ROOT/results/smoke_results_20261221_retry.zip
+-rw------- 1 <user> <group>  46756 Dec 21 13:08 operator_logs_20261221_retry.tgz
+STEP7-DONE

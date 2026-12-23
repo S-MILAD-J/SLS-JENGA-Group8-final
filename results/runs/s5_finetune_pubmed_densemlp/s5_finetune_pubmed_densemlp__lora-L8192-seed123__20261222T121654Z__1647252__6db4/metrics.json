@@ -1,0 +1,21 @@
+{
+  "label": "lora",
+  "seed": 123,
+  "seq_len": 8192,
+  "steps": 400,
+  "policy": "fixed",
+  "sparse": null,
+  "final_train_loss_mean": 1.405338683873415,
+  "last_step_loss": 1.7054,
+  "mean_loss_last_50": 1.370596,
+  "mean_step_time_s_excl_first5": 4.247621922746678,
+  "finetune_peak_alloc_GiB_gradckpt": 17.84489870071411,
+  "finetune_peak_reserved_GiB_gradckpt": 18.966796875,
+  "train_runtime_s": 1699.4081,
+  "adapter_dir": "$WORK_ROOT/runs/s5_finetune_pubmed_densemlp/s5_finetune_pubmed_densemlp__lora-L8192-seed123__20261222T121654Z__1647252__6db4/adapter",
+  "lora_init_sha256": "dda7544cf63ff11e01b7e6367a89fe741ecd746d544669cebad285c7e3ee941a",
+  "sample_order_sha256": "7de393f44deb4acda5cccc6bce58ef3ac52522a5a2f0211d778d8ca502e1f6e3",
+  "predictor_sha256": null,
+  "predictor_unchanged_after_training": null,
+  "fallback_note": null
+}

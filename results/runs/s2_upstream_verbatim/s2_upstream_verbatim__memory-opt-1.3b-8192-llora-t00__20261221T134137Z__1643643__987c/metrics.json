@@ -1,0 +1,18 @@
+{
+  "purpose": "memory",
+  "model": "opt-1.3b",
+  "method": "llora",
+  "seq_len": 8192,
+  "trial": 0,
+  "authors_plot_metric_last_reserved_GiB": 24.458984375,
+  "authors_oom_rule_lt10_reserve_lines": false,
+  "after_forward_alloc_GiB_per_step": [
+    22.123591899871826,
+    22.154964923858643,
+    22.154964923858643,
+    22.154964923858643
+  ],
+  "after_forward_alloc_GiB_last_step": 22.154964923858643,
+  "max_peak_alloc_GiB_any_phase": 24.422008991241455,
+  "n_steps_logged": 4
+}

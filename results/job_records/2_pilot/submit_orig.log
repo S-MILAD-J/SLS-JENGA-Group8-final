@@ -1,0 +1,13 @@
+submitted 1643637: 10_s2_verbatim.sbatch PURPOSE=memory FAMILY=llama TRIALS=3
+submitted 1643638: 11_bench.sbatch DATASET=redpajama PURPOSE=memory FAMILY=llama LEN=4096 TRIALS=3
+submitted 1643639: 11_bench.sbatch DATASET=redpajama PURPOSE=memory FAMILY=llama LEN=8192 TRIALS=3
+submitted 1643640: 10_s2_verbatim.sbatch PURPOSE=time FAMILY=llama TRIALS=3
+submitted 1643641: 11_bench.sbatch DATASET=redpajama PURPOSE=time FAMILY=llama LEN=4096 TRIALS=3
+submitted 1643642: 11_bench.sbatch DATASET=redpajama PURPOSE=time FAMILY=llama LEN=8192 TRIALS=3
+submitted 1643643: 10_s2_verbatim.sbatch PURPOSE=memory FAMILY=opt TRIALS=3
+submitted 1643644: 11_bench.sbatch DATASET=redpajama PURPOSE=memory FAMILY=opt LEN=4096 TRIALS=3
+submitted 1643645: 11_bench.sbatch DATASET=redpajama PURPOSE=memory FAMILY=opt LEN=8192 TRIALS=3
+submitted 1643646: 10_s2_verbatim.sbatch PURPOSE=time FAMILY=opt TRIALS=3
+submitted 1643647: 11_bench.sbatch DATASET=redpajama PURPOSE=time FAMILY=opt LEN=4096 TRIALS=3
+submitted 1643648: 11_bench.sbatch DATASET=redpajama PURPOSE=time FAMILY=opt LEN=8192 TRIALS=3
+submitted 1643649: 12_s2_ppl_pg19.sbatch LENGTHS=8192

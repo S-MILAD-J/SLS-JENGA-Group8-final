@@ -1,0 +1,35 @@
+[run] experiment_id=s2_upstream_verbatim__memory-llama2-4096-llora-t02__20261221T133104Z__1643637__3c7e
+[run] dir=$WORK_ROOT/runs/s2_upstream_verbatim/s2_upstream_verbatim__memory-llama2-4096-llora-t02__20261221T133104Z__1643637__3c7e
+[verbatim] (cd $WORK_ROOT/runs/s2_upstream_verbatim/s2_upstream_verbatim__memory-llama2-4096-llora-t02__20261221T133104Z__1643637__3c7e/sandbox && bash scripts/end2end-memory/llama-llora.sh llama2 4096 l40)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.47s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.36s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.52s/it]
+max_steps is given, it will override any value given in num_train_epochs
+
+  0%|          | 0/2400 [00:00<?, ?it/s]Traceback (most recent call last):
+  File "$WORK_ROOT/runs/s2_upstream_verbatim/s2_upstream_verbatim__memory-llama2-4096-llora-t02__20261221T133104Z__1643637__3c7e/sandbox/src/experiment/end2end/memory/llama_llora.py", line 160, in <module>
+    train()
+  File "$WORK_ROOT/runs/s2_upstream_verbatim/s2_upstream_verbatim__memory-llama2-4096-llora-t02__20261221T133104Z__1643637__3c7e/sandbox/src/experiment/end2end/memory/llama_llora.py", line 155, in train
+    trainer.train(resume_from_checkpoint=False)
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/trainer/memory_profile.py", line 2052, in train
+    return inner_training_loop(
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/trainer/memory_profile.py", line 2388, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs)
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/trainer/memory_profile.py", line 3525, in training_step
+    self.accelerator.backward(loss, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/accelerate/accelerator.py", line 2196, in backward
+    loss.backward(**kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/_tensor.py", line 492, in backward
+    torch.autograd.backward(
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/autograd/__init__.py", line 251, in backward
+    Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+RuntimeError: CUDA error: CUBLAS_STATUS_ALLOC_FAILED when calling `cublasCreate(handle)`
+
+  0%|          | 0/2400 [00:00<?, ?it/s]
+
+Traceback (most recent call last):
+  File "$REPO/scripts/run_upstream_verbatim.py", line 118, in main
+    raise RuntimeError(f"authors' script exited with {p.returncode}")
+RuntimeError: authors' script exited with 1

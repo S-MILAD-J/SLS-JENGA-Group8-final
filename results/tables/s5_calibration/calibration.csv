@@ -1,0 +1,3 @@
+experiment_id,seq_len,n_chunks,adaptive_mean_retention,adaptive_mean_kept_blocks,per_input_sd,bound_hit_min_frac,bound_hit_max_frac,matched_kept_blocks,matched_sparse
+s5_calibration__adaptive-cov0.9-L8192__20261221T134608Z__1643655__30a3,8192,64,0.4425048828125,56.640625,0.005704912642478282,0.5556640625,0.3125,57,0.44921875
+s5_calibration__adaptive-cov0.9-L8192__20261222T121654Z__1647243__b634,8192,64,0.4425048828125,56.640625,0.005704912642478282,0.5556640625,0.3125,57,0.44921875

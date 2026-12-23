@@ -1,0 +1,18 @@
+{
+  "purpose": "memory",
+  "model": "llama2",
+  "method": "base",
+  "seq_len": 4096,
+  "trial": 1,
+  "authors_plot_metric_last_reserved_GiB": 42.037109375,
+  "authors_oom_rule_lt10_reserve_lines": false,
+  "after_forward_alloc_GiB_per_step": [
+    41.6715669631958,
+    41.74200248718262,
+    41.74200248718262,
+    41.74200248718262
+  ],
+  "after_forward_alloc_GiB_last_step": 41.74200248718262,
+  "max_peak_alloc_GiB_any_phase": 41.74200248718262,
+  "n_steps_logged": 4
+}

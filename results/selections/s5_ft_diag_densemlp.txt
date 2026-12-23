@@ -1,0 +1,2 @@
+s5_diag_densemlp/s5_diag_densemlp__jenga-adaptive-L8192-seed42__20261221T233457Z__1644729__8bac
+s5_diag_densemlp/s5_diag_densemlp__jenga-fixed-L8192-seed42__20261221T230347Z__1644729__d3f0

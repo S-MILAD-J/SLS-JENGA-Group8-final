@@ -1,0 +1,5 @@
+submitted 1643650: 11_bench.sbatch DATASET=pubmed PURPOSE=memory FAMILY=llama LEN=4096 TRIALS=3
+submitted 1643651: 11_bench.sbatch DATASET=pubmed PURPOSE=memory FAMILY=llama LEN=8192 TRIALS=3
+submitted 1643652: 11_bench.sbatch DATASET=pubmed PURPOSE=time FAMILY=llama LEN=4096 TRIALS=3
+submitted 1643653: 11_bench.sbatch DATASET=pubmed PURPOSE=time FAMILY=llama LEN=8192 TRIALS=3
+submitted 1643654: 20_s4_ppl_released_pubmed.sbatch LENGTHS=8192

@@ -1,0 +1,22 @@
+[run] experiment_id=s2_upstream_verbatim__time-opt-1.3b-4096-llora-t00__20261221T134042Z__1643646__95de
+[run] dir=$WORK_ROOT/runs/s2_upstream_verbatim/s2_upstream_verbatim__time-opt-1.3b-4096-llora-t00__20261221T134042Z__1643646__95de
+[verbatim] (cd $WORK_ROOT/runs/s2_upstream_verbatim/s2_upstream_verbatim__time-opt-1.3b-4096-llora-t00__20261221T134042Z__1643646__95de/sandbox && bash scripts/end2end-time/opt-llora.sh opt-1.3b 4096 False l40)
+$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+max_steps is given, it will override any value given in num_train_epochs
+
+  0%|          | 0/2400 [00:00<?, ?it/s]
+  0%|          | 1/2400 [00:00<21:36,  1.85it/s]
+                                                
+
+  0%|          | 1/2400 [00:00<21:36,  1.85it/s]
+  0%|          | 2/2400 [00:00<15:32,  2.57it/s]
+                                                
+
+  0%|          | 2/2400 [00:00<15:32,  2.57it/s]
+  0%|          | 3/2400 [00:01<13:33,  2.95it/s]
+                                                
+
+  0%|          | 3/2400 [00:01<13:33,  2.95it/s]
+  0%|          | 3/2400 [00:01<18:26,  2.17it/s]
+

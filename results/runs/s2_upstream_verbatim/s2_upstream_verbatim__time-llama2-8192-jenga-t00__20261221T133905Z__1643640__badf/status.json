@@ -1,0 +1,7 @@
+{
+  "experiment_id": "s2_upstream_verbatim__time-llama2-8192-jenga-t00__20261221T133905Z__1643640__badf",
+  "status": "oom",
+  "updated_utc": "2026-12-21T13:39:31.718007+00:00",
+  "error": "RuntimeError: CUDA out of memory (authors' script)",
+  "duration_s": 26.713153
+}

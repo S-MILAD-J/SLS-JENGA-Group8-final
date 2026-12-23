@@ -1,0 +1,1 @@
+ok	0	python scripts/calibrate_retention.py --stage s5_calibration --model_path $JENGA_AE_DIR/checkpoints/llama2 --predictor_dir $JENGA_AE_DIR/checkpoints/predictor --data $WORK_ROOT/data/pubmed/llama2/pubmed_val_calib_L8192.json --seq_len 8192 --n_chunks 64 --coverage 0.9 --min_frac 0.2 --max_frac 0.8

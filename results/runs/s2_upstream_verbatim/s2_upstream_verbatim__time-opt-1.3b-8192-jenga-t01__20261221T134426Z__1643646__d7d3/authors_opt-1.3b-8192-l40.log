@@ -1,0 +1,6 @@
+original_num_embeddings: 2048
+original_embed_positions: torch.Size([2050, 2048])
+forward time: 410.4993591308594, backward time: 362.85235595703125, optimizer step time: 26.452991485595703, total time: 799.8047065734863
+forward time: 248.9740753173828, backward time: 346.7828063964844, optimizer step time: 2.3736319541931152, total time: 598.1305136680603
+forward time: 250.6944580078125, backward time: 351.21563720703125, optimizer step time: 2.3848960399627686, total time: 604.2949912548065
+forward time: 251.27845764160156, backward time: 348.76312255859375, optimizer step time: 3.057663917541504, total time: 603.0992441177368

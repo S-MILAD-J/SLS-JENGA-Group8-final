@@ -1,0 +1,16 @@
+{
+  "val_loss": 1.570155382156372,
+  "ppl_authors_formula": 4.807390041743998,
+  "ppl_exp": 4.807395119164385,
+  "val_acc": 0.6443777084350586,
+  "n_windows": 194,
+  "tokens_scored": 1589248,
+  "tokens_in_stream": 2000000,
+  "seq_len": 8192,
+  "stride": 10240,
+  "per_part_ppl": [
+    4.807394981384277
+  ],
+  "adapter_origin": "finetuned",
+  "adapter": "$WORK_ROOT/runs/s5_finetune_pubmed_densemlp/s5_finetune_pubmed_densemlp__jenga-fixed-matched-L8192-seed123__20261222T124050Z__1647255__2f26/adapter"
+}

@@ -1,0 +1,6 @@
+submitted 1643655: 30_s5_calibrate.sbatch SEQ=8192
+submitted 1643656: 31_s5_finetune.sbatch CONFIG=lora SEED=42 SEQ=8192
+submitted 1643657: 31_s5_finetune.sbatch CONFIG=jenga-fixed SEED=42 SEQ=8192
+submitted 1643658: 31_s5_finetune.sbatch CONFIG=jenga-adaptive SEED=42 SEQ=8192
+submitted 1643659: 31_s5_finetune.sbatch CONFIG=jenga-matched SEED=42 SEQ=8192 CALIB_JOB=1643655 -- --dependency=afterok:1643655
+submitted 1643660: 32_s5_ppl_finetuned.sbatch FT_JOBS=1643656:1643657:1643658:1643659 SEQ=8192 -- --dependency=afterany:1643656:1643657:1643658:1643659

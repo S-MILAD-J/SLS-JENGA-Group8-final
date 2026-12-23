@@ -1,0 +1,46 @@
+{
+  "dataset": "togethercomputer/RedPajama-Data-1T-Sample (authors' local copy)",
+  "dataset_revision": "local tree sha256 d9fb4f7515114a623c34cdc3cf73ccc46af262b86ec2d06067011497a9a44275 (12 files)",
+  "split": "train",
+  "purpose": "memory-timing-benchmark (original reproduction)",
+  "chunk_len": 4096,
+  "n_chunks": 4912,
+  "tokenizer_tag": "llama2",
+  "tokenizer": {
+    "class": "LlamaTokenizerFast",
+    "name_or_path": "$JENGA_AE_DIR/checkpoints/llama2",
+    "vocab_size": 32000,
+    "len": 32005,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "transformers": "4.45.2",
+    "tokenizers": "0.20.1",
+    "sha256_tokenizer.json": "bcd04f0eadf90287bd26e1a183ac487d8a141b09b06aecb7725bbdd343640f2e",
+    "sha256_tokenizer.model": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+    "sha256_tokenizer_config.json": "f514e7c3008881b6ba7e6a0cdb44c71ce47dc335920dac143ae7bc788197e53a"
+  },
+  "selection": "first 1000 documents, 4 contiguous shards, eos.join per shard, BOS added by the tokenizer, full chunks only (padded tail dropped)",
+  "selection_seed": null,
+  "docs_semantics": "rows are SHARDS (shard_index, start, end), not documents",
+  "created_utc": "2026-12-21T00:13:42.021235+00:00",
+  "script_sha256": "0a74210935e9e38068d2a3ad6bf17e5879e28b9194393ab6c6d6a8d92303041d",
+  "n_tokens": 20133265,
+  "n_docs": 4,
+  "files": {
+    "tokens.bin": {
+      "path": "redpajama_bench_L4096.tokens.bin",
+      "sha256": "7ec7ff75893d830cfd4436629411f56ccfc606662f8a8b04452ad24e8ee32194",
+      "bytes": 40266530
+    },
+    "docs.npy": {
+      "path": "redpajama_bench_L4096.docs.npy",
+      "sha256": "084da1340609c8543b151675f4d9f64410e6a0240360b3e4802d83fb1eba49f2",
+      "bytes": 224
+    },
+    "chunks.npy": {
+      "path": "redpajama_bench_L4096.chunks.npy",
+      "sha256": "fb7880197398d475010ef0317a3dbc84bbf142d718093abc2dcf2681c7e9adf6",
+      "bytes": 39424
+    }
+  }
+}

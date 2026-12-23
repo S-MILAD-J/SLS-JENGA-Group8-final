@@ -1,0 +1,16 @@
+{
+  "purpose": "time",
+  "model": "llama2",
+  "method": "base",
+  "seq_len": 4096,
+  "trial": 0,
+  "authors_plot_metric_last_total_ms": 1247.7033638954163,
+  "total_ms_per_step": [
+    1415.4577331542969,
+    1239.9106576442719,
+    1245.3386926651,
+    1247.7033638954163
+  ],
+  "mean_total_ms_steps_2_to_4": 1244.317571401596,
+  "n_steps_logged": 4
+}

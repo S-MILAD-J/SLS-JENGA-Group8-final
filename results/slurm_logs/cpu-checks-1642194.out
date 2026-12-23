@@ -1,0 +1,46 @@
+== upstream
+  "core/0001-selection-policy-hook.patch": "6a192eacf0953847f807221dc37594307def4b6858eb6699b3d1b2f6b9fb4d20",
+  "optional-predictor-training/0101-predictor-training-fixes.patch": "a139ab21e47c87b5b46aa1f5658eab69557c59066900b3b7c93abcc32558eb1a",
+  "optional-predictor-training/0102-flash-block-head-dim.patch": "e4a6f4d4fd189cf0b93bb2a4eb45a489c09a73d555bc7f70abcbf7e6e5602805"
+ }
+}
+PASS  upstream
+== preflight
+[preflight] peft 0.13.2
+[preflight] accelerate 0.34.2
+[preflight] datasets 2.21.0
+[preflight] numpy 1.26.4
+[preflight] OK
+PASS  preflight
+== pytest
+PASSED tests/test_upstream_patches.py::test_predictor_findings_original_and_corrected
+PASSED tests/test_upstream_patches.py::test_main_experiments_refuse_predictor_fix_flags
+FAILED tests/test_deployment.py::test_env_loads_cuda_module_and_creates_fresh_directories
+FAILED tests/test_deployment.py::test_env_fails_clearly_when_cuda_module_cannot_be_loaded
+2 failed, 88 passed, 6 warnings in 231.25s (0:03:51)
+FAIL  pytest (exit 1, log $WORK_ROOT/results/cpu_checks/20261221_003058/pytest.log)
+== checkpoints
+     r=8 alpha=16 targets=['k_proj', 'o_proj', 'q_proj', 'v_proj'] lora tensors 256 (expected 256), params 8,388,608, non-LoRA tensors 2, state sha256 5ceca51268db511eb47a62a1a78058930b83e4f5a394482fc3c589cad1a57281
+OK   adapter $JENGA_AE_DIR/checkpoints/peft_model/rp/16k/lora
+     r=8 alpha=16 targets=['k_proj', 'o_proj', 'q_proj', 'v_proj'] lora tensors 256 (expected 256), params 8,388,608, non-LoRA tensors 2, state sha256 47c566d368bc3712f94a1e777c4cd9fffbfb10814a449915f8ceb0488ebc3ee8
+OK   adapter $JENGA_AE_DIR/checkpoints/peft_model/rp/16k/jenga
+     r=8 alpha=16 targets=['k_proj', 'o_proj', 'q_proj', 'v_proj'] lora tensors 256 (expected 256), params 8,388,608, non-LoRA tensors 2, state sha256 7ede5bd0a0a4a869820d7c92e25c4d7da0b5d5301f456a77b9f62728334e2bbd
+PASS  checkpoints
+== data
+OK   ../work/data/pubmed/opt/pubmed_val_calib_L8192.json: split=validation purpose=retention-calibration tokens=524920 chunks=64 L=8192 docs/chunk=2.84375
+OK   ../work/data/redpajama/llama2/redpajama_bench_L4096.json: split=train purpose=memory-timing-benchmark (original reproduction) tokens=20133265 chunks=4912 L=4096 docs/chunk=None
+OK   ../work/data/redpajama/llama2/redpajama_bench_L8192.json: split=train purpose=memory-timing-benchmark (original reproduction) tokens=20133265 chunks=2455 L=8192 docs/chunk=None
+OK   ../work/data/redpajama/opt/redpajama_bench_L4096.json: split=train purpose=memory-timing-benchmark (original reproduction) tokens=21570891 chunks=5264 L=4096 docs/chunk=None
+OK   ../work/data/redpajama/opt/redpajama_bench_L8192.json: split=train purpose=memory-timing-benchmark (original reproduction) tokens=21570891 chunks=2632 L=8192 docs/chunk=None
+PASS  data
+== shell_syntax
+PASS  shell_syntax
+
+---- summary ($WORK_ROOT/results/cpu_checks/20261221_003058) ----
+PASS  upstream
+PASS  preflight
+FAIL  pytest (exit 1, log $WORK_ROOT/results/cpu_checks/20261221_003058/pytest.log)
+PASS  checkpoints
+PASS  data
+PASS  shell_syntax
+CPU checks FAILED: 1 required check(s)

@@ -1,0 +1,16 @@
+{
+  "purpose": "time",
+  "model": "llama2",
+  "method": "jenga",
+  "seq_len": 4096,
+  "trial": 1,
+  "authors_plot_metric_last_total_ms": 1106.5382542610168,
+  "total_ms_per_step": [
+    1345.5801048278809,
+    1102.4786937236786,
+    1108.7350060939789,
+    1106.5382542610168
+  ],
+  "mean_total_ms_steps_2_to_4": 1105.9173180262248,
+  "n_steps_logged": 4
+}

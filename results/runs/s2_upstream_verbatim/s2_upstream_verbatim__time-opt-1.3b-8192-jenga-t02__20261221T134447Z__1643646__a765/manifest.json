@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "experiment_id": "s2_upstream_verbatim__time-opt-1.3b-8192-jenga-t02__20261221T134447Z__1643646__a765",
+  "stage": "s2_upstream_verbatim",
+  "name": "time-opt-1.3b-8192-jenga-t02",
+  "start_time_utc": "2026-12-21T13:44:47.197358+00:00",
+  "command": [
+    "scripts/run_upstream_verbatim.py",
+    "--purpose",
+    "time",
+    "--family",
+    "opt",
+    "--model",
+    "opt-1.3b",
+    "--method",
+    "jenga",
+    "--seq_len",
+    "8192",
+    "--trial",
+    "2",
+    "--device_tag",
+    "l40"
+  ],
+  "cwd": "$REPO",
+  "code": {
+    "repo_root": "$REPO",
+    "git_commit": null,
+    "source_sha256": "e5636613915a69fea79db71016f94e20adb0496e13a2d152e767bcab132264e7",
+    "source_files_hashed": 82
+  },
+  "software": {
+    "python": "3.10.8",
+    "platform": "Linux-5.14.0-427.20.1.el9_4.x86_64-x86_64-with-glibc2.34",
+    "hostname": "sea008.blythe.scrtp.warwick.ac.uk",
+    "torch": "2.1.2+cu121",
+    "transformers": "4.45.2",
+    "peft": "0.13.2",
+    "accelerate": "0.34.2",
+    "datasets": "2.21.0",
+    "tokenizers": "0.20.1",
+    "flash_attn": "2.6.3",
+    "numpy": "1.26.4",
+    "triton": "2.1.0",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "0.26.5",
+    "cuda_available": true,
+    "torch_cuda": "12.1",
+    "cudnn": 8902,
+    "gpu_name": "NVIDIA L40",
+    "gpu_total_memory_GiB": 44.42,
+    "gpu_count_visible": 1,
+    "nvidia_smi": "NVIDIA L40, 610.43.02, 46068 MiB, 2490 MHz, 300.00 W",
+    "slurm": {
+      "SLURM_SUBMIT_DIR": "$REPO",
+      "SLURM_JOB_PARTITION": "gpu",
+      "SLURM_CPUS_PER_TASK": "10",
+      "SLURM_MEM_PER_NODE": "61440",
+      "SLURM_JOB_ID": "1643646",
+      "SLURM_JOB_NAME": "s2-verbatim",
+      "SLURM_JOB_NODELIST": "sea008"
+    },
+    "env_vars": {
+      "PYTORCH_CUDA_ALLOC_CONF": null,
+      "CUDA_VISIBLE_DEVICES": "0",
+      "HF_HOME": "$WORK_ROOT/hf_home",
+      "HF_DATASETS_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_HUB_OFFLINE": "1",
+      "CUBLAS_WORKSPACE_CONFIG": null,
+      "OMP_NUM_THREADS": null
+    }
+  },
+  "config": {
+    "stage": "s2_upstream_verbatim",
+    "purpose": "time",
+    "family": "opt",
+    "model": "opt-1.3b",
+    "method": "jenga",
+    "seq_len": 8192,
+    "trial": 2,
+    "device_tag": "l40",
+    "ckpt_dir": "$JENGA_AE_DIR/checkpoints",
+    "dataset_dir": "$JENGA_AE_DIR/dataset",
+    "mode": "verbatim authors' script",
+    "method_paper_name": "Jenga"
+  },
+  "upstream": {
+    "url": "https://github.com/Pairshoe/Jenga-AE",
+    "dir": "$WORK_ROOT/Jenga-AE-pinned",
+    "expected_commit": "23764a675c8a85ab5af546f4f0ea7c241550b335",
+    "commit": "23764a675c8a85ab5af546f4f0ea7c241550b335",
+    "commit_matches": true,
+    "modified_files": {
+      "src/jenga/models/modeling_llama.py": "08f10419d4aaf88ee0efa91cc62fa363198b6566c4adf88103465338ec361ba7",
+      "src/jenga/selection_hook.py": "a996ced5155aa098dcf533460c6baf3c2cedbf897d694e890229c81dfee437c8"
+    },
+    "core_patch_applied": true,
+    "optional_predictor_fix_patch_applied": false,
+    "legacy_novelty_code_present": false,
+    "jenga_src_sha256": "a89d8d03970d749de62bf12e2fc0861454b0168a305c8af6d2f16142298cd0c3",
+    "jenga_src_files": 30,
+    "selection_hook_sha256": "a996ced5155aa098dcf533460c6baf3c2cedbf897d694e890229c81dfee437c8",
+    "patch_files": {
+      "core/0001-selection-policy-hook.patch": "6a192eacf0953847f807221dc37594307def4b6858eb6699b3d1b2f6b9fb4d20",
+      "optional-predictor-training/0101-predictor-training-fixes.patch": "a139ab21e47c87b5b46aa1f5658eab69557c59066900b3b7c93abcc32558eb1a",
+      "optional-predictor-training/0102-flash-block-head-dim.patch": "e4a6f4d4fd189cf0b93bb2a4eb45a489c09a73d555bc7f70abcbf7e6e5602805"
+    }
+  }
+}

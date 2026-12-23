@@ -1,0 +1,15 @@
+# Jenga MLP variant: dense
+submitted 1647243: 30_s5_calibrate.sbatch SEQ=8192
+submitted 1647244: 42_s5_finetune_densemlp.sbatch CONFIG=lora SEED=42 SEQ=8192
+submitted 1647245: 42_s5_finetune_densemlp.sbatch CONFIG=jenga-fixed SEED=42 SEQ=8192
+submitted 1647246: 42_s5_finetune_densemlp.sbatch CONFIG=jenga-adaptive SEED=42 SEQ=8192
+submitted 1647247: 42_s5_finetune_densemlp.sbatch CONFIG=jenga-matched SEED=42 SEQ=8192 CALIB_JOB=1647243 -- --dependency=afterok:1647243
+submitted 1647248: 42_s5_finetune_densemlp.sbatch CONFIG=lora SEED=1 SEQ=8192
+submitted 1647249: 42_s5_finetune_densemlp.sbatch CONFIG=jenga-fixed SEED=1 SEQ=8192
+submitted 1647250: 42_s5_finetune_densemlp.sbatch CONFIG=jenga-adaptive SEED=1 SEQ=8192
+submitted 1647251: 42_s5_finetune_densemlp.sbatch CONFIG=jenga-matched SEED=1 SEQ=8192 CALIB_JOB=1647243 -- --dependency=afterok:1647243
+submitted 1647252: 42_s5_finetune_densemlp.sbatch CONFIG=lora SEED=123 SEQ=8192
+submitted 1647253: 42_s5_finetune_densemlp.sbatch CONFIG=jenga-fixed SEED=123 SEQ=8192
+submitted 1647254: 42_s5_finetune_densemlp.sbatch CONFIG=jenga-adaptive SEED=123 SEQ=8192
+submitted 1647255: 42_s5_finetune_densemlp.sbatch CONFIG=jenga-matched SEED=123 SEQ=8192 CALIB_JOB=1647243 -- --dependency=afterok:1647243
+submitted 1647256: 43_s5_ppl_finetuned_densemlp.sbatch FT_JOBS=1647244:1647245:1647246:1647247:1647248:1647249:1647250:1647251:1647252:1647253:1647254:1647255 SEQ=8192 -- --dependency=afterany:1647244:1647245:1647246:1647247:1647248:1647249:1647250:1647251:1647252:1647253:1647254:1647255

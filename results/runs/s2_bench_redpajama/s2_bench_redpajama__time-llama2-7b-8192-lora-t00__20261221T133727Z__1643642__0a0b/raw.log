@@ -1,0 +1,39 @@
+[run] experiment_id=s2_bench_redpajama__time-llama2-7b-8192-lora-t00__20261221T133727Z__1643642__0a0b
+[run] dir=$WORK_ROOT/runs/s2_bench_redpajama/s2_bench_redpajama__time-llama2-7b-8192-lora-t00__20261221T133727Z__1643642__0a0b
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|#####     | 1/2 [00:03<00:03,  3.15s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:04<00:00,  1.95s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:04<00:00,  2.13s/it]
+Traceback (most recent call last):
+  File "$REPO/scripts/bench_step.py", line 133, in main
+    out = model(input_ids=x, labels=x)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/peft/peft_model.py", line 1644, in forward
+    return self.base_model(
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/peft/tuners/tuners_utils.py", line 197, in forward
+    return self.model.forward(*args, **kwargs)
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/models/modeling_llama_base.py", line 1189, in forward
+    outputs = self.model(
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/models/modeling_llama_base.py", line 1000, in forward
+    layer_outputs = decoder_layer(
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/models/modeling_llama_base.py", line 744, in forward
+    hidden_states = self.post_attention_layernorm(hidden_states)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/models/modeling_llama_base.py", line 127, in forward
+    return self.weight * hidden_states.to(input_dtype)
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacty of 44.42 GiB of which 46.12 MiB is free. Including non-PyTorch memory, this process has 44.37 GiB memory in use. Of the allocated memory 43.84 GiB is allocated by PyTorch, and 25.83 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF

@@ -1,0 +1,38 @@
+{
+  "rows": [
+    {
+      "experiment_id": "s5_calibration__adaptive-cov0.9-L8192__20261221T134608Z__1643655__30a3",
+      "seq_len": 8192,
+      "n_chunks": 64,
+      "adaptive_mean_retention": 0.4425048828125,
+      "adaptive_mean_kept_blocks": 56.640625,
+      "per_input_sd": 0.005704912642478282,
+      "bound_hit_min_frac": 0.5556640625,
+      "bound_hit_max_frac": 0.3125,
+      "matched_kept_blocks": 57,
+      "matched_sparse": 0.44921875
+    },
+    {
+      "experiment_id": "s5_calibration__adaptive-cov0.9-L8192__20261222T121654Z__1647243__b634",
+      "seq_len": 8192,
+      "n_chunks": 64,
+      "adaptive_mean_retention": 0.4425048828125,
+      "adaptive_mean_kept_blocks": 56.640625,
+      "per_input_sd": 0.005704912642478282,
+      "bound_hit_min_frac": 0.5556640625,
+      "bound_hit_max_frac": 0.3125,
+      "matched_kept_blocks": 57,
+      "matched_sparse": 0.44921875
+    }
+  ],
+  "kind": "calibration",
+  "selection_file": "selections/s5_calibration.txt",
+  "n_selected": 2,
+  "n_included": 2,
+  "excluded": [],
+  "compatibility_warnings": [],
+  "included": [
+    "s5_calibration__adaptive-cov0.9-L8192__20261221T134608Z__1643655__30a3",
+    "s5_calibration__adaptive-cov0.9-L8192__20261222T121654Z__1647243__b634"
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "when": "before",
+    "phase": "forward",
+    "alloc_MiB": 12884.7900390625,
+    "peak_MiB": 12884.7900390625,
+    "reserved_MiB": 12894.0
+  }
+]

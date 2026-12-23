@@ -1,0 +1,9 @@
+[run] experiment_id=s2_bench_redpajama__memory-opt-1.3b-8192-lora-t01__20261221T133951Z__1643645__f26e
+[run] dir=$WORK_ROOT/runs/s2_bench_redpajama/s2_bench_redpajama__memory-opt-1.3b-8192-lora-t01__20261221T133951Z__1643645__f26e
+$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+[step 0 warmup] loss=5.1238 fwd=409.8 bwd=397.5 opt=27.5 wall=855.3 ms | after-fwd=18.36 peak=19.12 reserved=20.18 GiB
+[step 1 warmup] loss=5.1532 fwd=276.3 bwd=391.1 opt=0.2 wall=667.6 ms | after-fwd=18.39 peak=19.15 reserved=20.24 GiB
+[step 2] loss=4.6501 fwd=281.5 bwd=398.2 opt=0.2 wall=680.0 ms | after-fwd=18.39 peak=19.15 reserved=20.24 GiB
+[step 3] loss=4.9102 fwd=280.9 bwd=395.5 opt=0.2 wall=677.1 ms | after-fwd=18.39 peak=19.15 reserved=20.24 GiB
+[step 4] loss=4.2461 fwd=282.1 bwd=395.5 opt=0.2 wall=677.9 ms | after-fwd=18.39 peak=19.15 reserved=20.24 GiB

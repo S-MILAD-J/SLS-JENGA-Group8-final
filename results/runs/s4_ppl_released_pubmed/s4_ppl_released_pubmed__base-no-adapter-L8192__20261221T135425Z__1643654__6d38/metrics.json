@@ -1,0 +1,16 @@
+{
+  "val_loss": 1.5923899412155151,
+  "ppl_authors_formula": 4.915477350732023,
+  "ppl_exp": 4.915482615827595,
+  "val_acc": 0.6396251320838928,
+  "n_windows": 194,
+  "tokens_scored": 1589248,
+  "tokens_in_stream": 2000000,
+  "seq_len": 8192,
+  "stride": 10240,
+  "per_part_ppl": [
+    4.915482521057129
+  ],
+  "adapter_origin": "none",
+  "adapter": null
+}

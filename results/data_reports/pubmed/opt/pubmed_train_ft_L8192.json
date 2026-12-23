@@ -1,0 +1,111 @@
+{
+  "dataset": "ccdv/pubmed-summarization",
+  "dataset_config": "section",
+  "dataset_revision": "66e9cb45550d76e3c55703d0b55694c2ba988b00",
+  "dataset_source": {
+    "source": "local-parquet",
+    "root": "$WORK_ROOT/data/raw/pubmed/66e9cb45550d76e3c55703d0b55694c2ba988b00",
+    "resolved_sha": "66e9cb45550d76e3c55703d0b55694c2ba988b00",
+    "files": {
+      "train": [
+        {
+          "path": "section/train/0000.parquet",
+          "sha256": "bfce0133825830eeaa32d06eec442f1f85270c288bc8288f2604592a02b1a2f9"
+        },
+        {
+          "path": "section/train/0001.parquet",
+          "sha256": "7bcd281e86f1a9a4e56e7892568d7b4351a8e07cadc6a565a1be23278ccd31d3"
+        },
+        {
+          "path": "section/train/0002.parquet",
+          "sha256": "7aeee964d8e0e34c31c9abbf43035159ba118475576b8e114a01b401fa578175"
+        },
+        {
+          "path": "section/train/0003.parquet",
+          "sha256": "1d4b498f89ee6ffe36b18b8e5ce03a74cf01b16279de97f26de074421d8bcea3"
+        },
+        {
+          "path": "section/train/0004.parquet",
+          "sha256": "b46f6df0703c2840ffb65abada953fad9dd9041f5293b6d9c7d454c793df24a3"
+        }
+      ],
+      "validation": [
+        {
+          "path": "section/validation/0000.parquet",
+          "sha256": "118ab3453ef928a86bc51e790d36245225b830629512384388275261a0b7cd8a"
+        }
+      ],
+      "test": [
+        {
+          "path": "section/test/0000.parquet",
+          "sha256": "2a3a6a3c5d2afb7eb7839d0fc941cca45b2dce1f4ec798e6bfa79682f2c62c32"
+        }
+      ]
+    }
+  },
+  "field": "article (abstract ignored)",
+  "tokenizer_tag": "opt",
+  "tokenizer": {
+    "class": "GPT2TokenizerFast",
+    "name_or_path": "$JENGA_AE_DIR/checkpoints/opt-1.3b",
+    "vocab_size": 50265,
+    "len": 50265,
+    "bos_token_id": 2,
+    "eos_token_id": 2,
+    "transformers": "4.45.2",
+    "tokenizers": "0.20.1",
+    "sha256_vocab.json": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab",
+    "sha256_merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+    "sha256_tokenizer_config.json": "d1e4185b43a0a06421ab7218d5c1a775350bd13024507b34fbed25dcf6c14c6b"
+  },
+  "selection_seed": 1234,
+  "created_utc": "2026-12-21T00:14:24.197575+00:00",
+  "script": "scripts/prep_pubmed.py",
+  "script_sha256": "0502186b45f8c941ef94d249d00c34d0afb0d29dcef994546706cbfe9f952538",
+  "boundary_handling": "[BOS] d1 [EOS] d2 [EOS] ... ; each doc tokenised with add_special_tokens=False (equivalent to the authors' tokenizer(eos.join(texts)))",
+  "packing": "consecutive fixed-length chunks of the stream, no padding, incomplete tail dropped",
+  "split": "train",
+  "purpose": "fine-tuning",
+  "chunk_len": 8192,
+  "n_chunks": 400,
+  "note": "first 400 chunks of the seeded document stream; every method and every seed uses exactly these chunks (the seed only permutes their order)",
+  "composition": {
+    "n_chunks": 400,
+    "chunk_len": 8192,
+    "docs_per_chunk_mean": 2.8225,
+    "docs_per_chunk_max": 7,
+    "docs_per_chunk_hist": {
+      "1": 64,
+      "2": 87,
+      "3": 140,
+      "4": 80,
+      "5": 24,
+      "6": 4,
+      "7": 1
+    },
+    "largest_single_doc_share_mean": 0.6330096435546875,
+    "largest_single_doc_share_median": 0.5845947265625,
+    "chunks_entirely_inside_one_document": 64,
+    "chunks_entirely_inside_one_document_frac": 0.16,
+    "chunks_with_largest_doc_share_ge_0.5_frac": 0.6675
+  },
+  "n_tokens": 3279555,
+  "n_docs": 730,
+  "files": {
+    "tokens.bin": {
+      "path": "pubmed_train_ft_L8192.tokens.bin",
+      "sha256": "95948dcfe494041466c63faf06a119f0e0c25c7aa027c32520786b6e712c3734",
+      "bytes": 6559110
+    },
+    "docs.npy": {
+      "path": "pubmed_train_ft_L8192.docs.npy",
+      "sha256": "bc26522a43225d2f13cfbf8bb7e6414c84c1b24e7b8085a96e7bb7e6f30b22b9",
+      "bytes": 17648
+    },
+    "chunks.npy": {
+      "path": "pubmed_train_ft_L8192.chunks.npy",
+      "sha256": "6a096a5d055c8cd2b027af36fb3e3fdabe63f17b931d44aed6419da9df06eb7d",
+      "bytes": 3328
+    }
+  }
+}

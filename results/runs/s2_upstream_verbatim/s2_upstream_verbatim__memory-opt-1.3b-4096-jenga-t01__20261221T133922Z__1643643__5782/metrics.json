@@ -1,0 +1,18 @@
+{
+  "purpose": "memory",
+  "model": "opt-1.3b",
+  "method": "jenga",
+  "seq_len": 4096,
+  "trial": 1,
+  "authors_plot_metric_last_reserved_GiB": 9.03125,
+  "authors_oom_rule_lt10_reserve_lines": false,
+  "after_forward_alloc_GiB_per_step": [
+    8.74033260345459,
+    8.771705627441406,
+    8.771705627441406,
+    8.771705627441406
+  ],
+  "after_forward_alloc_GiB_last_step": 8.771705627441406,
+  "max_peak_alloc_GiB_any_phase": 8.771705627441406,
+  "n_steps_logged": 4
+}

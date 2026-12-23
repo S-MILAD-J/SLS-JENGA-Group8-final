@@ -1,0 +1,5 @@
+[run] experiment_id=smoke_bench__time-llama2-7b-4096-lora-t00__20261221T130156Z__1643531__7963
+[run] dir=$WORK_ROOT/runs/smoke_bench/smoke_bench__time-llama2-7b-4096-lora-t00__20261221T130156Z__1643531__7963
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|#####     | 1/2 [00:03<00:03,  3.62s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:04<00:00,  2.19s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:04<00:00,  2.40s/it]
+[step 0 warmup] loss=1.8317 fwd=675.6 bwd=711.0 opt=31.3 wall=1439.5 ms | after-fwd=37.67 peak=38.16 reserved=38.66 GiB
+[step 1] loss=1.9099 fwd=521.2 bwd=698.7 opt=0.5 wall=1220.6 ms | after-fwd=37.74 peak=38.23 reserved=39.13 GiB

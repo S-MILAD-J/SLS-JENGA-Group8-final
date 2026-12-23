@@ -1,0 +1,16 @@
+{
+  "val_loss": 1.4707069396972656,
+  "ppl_authors_formula": 4.3523065694575465,
+  "ppl_exp": 4.352310875087846,
+  "val_acc": 0.6578513979911804,
+  "n_windows": 194,
+  "tokens_scored": 1589248,
+  "tokens_in_stream": 2000000,
+  "seq_len": 8192,
+  "stride": 10240,
+  "per_part_ppl": [
+    4.352310657501221
+  ],
+  "adapter_origin": "finetuned",
+  "adapter": "$WORK_ROOT/runs/s5_finetune_pubmed_densemlp/s5_finetune_pubmed_densemlp__lora-L8192-seed123__20261222T121654Z__1647252__6db4/adapter"
+}

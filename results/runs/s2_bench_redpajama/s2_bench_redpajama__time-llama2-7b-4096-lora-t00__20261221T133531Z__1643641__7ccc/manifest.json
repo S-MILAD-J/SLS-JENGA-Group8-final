@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "experiment_id": "s2_bench_redpajama__time-llama2-7b-4096-lora-t00__20261221T133531Z__1643641__7ccc",
+  "stage": "s2_bench_redpajama",
+  "name": "time-llama2-7b-4096-lora-t00",
+  "start_time_utc": "2026-12-21T13:35:31.950454+00:00",
+  "command": [
+    "$REPO/scripts/bench_step.py",
+    "--stage",
+    "s2_bench_redpajama",
+    "--purpose",
+    "time",
+    "--model_family",
+    "llama",
+    "--model_path",
+    "$JENGA_AE_DIR/checkpoints/llama2",
+    "--model_tag",
+    "llama2-7b",
+    "--seq_len",
+    "4096",
+    "--inputs",
+    "$WORK_ROOT/data/redpajama/llama2/redpajama_bench_L4096.json",
+    "--warmup",
+    "2",
+    "--measure",
+    "3",
+    "--policy",
+    "fixed",
+    "--predictor_dir",
+    "$JENGA_AE_DIR/checkpoints/predictor",
+    "--method",
+    "lora",
+    "--trial",
+    "0"
+  ],
+  "cwd": "$REPO",
+  "code": {
+    "repo_root": "$REPO",
+    "git_commit": null,
+    "source_sha256": "e5636613915a69fea79db71016f94e20adb0496e13a2d152e767bcab132264e7",
+    "source_files_hashed": 82
+  },
+  "software": {
+    "python": "3.10.8",
+    "platform": "Linux-5.14.0-427.20.1.el9_4.x86_64-x86_64-with-glibc2.34",
+    "hostname": "sea008.blythe.scrtp.warwick.ac.uk",
+    "torch": "2.1.2+cu121",
+    "transformers": "4.45.2",
+    "peft": "0.13.2",
+    "accelerate": "0.34.2",
+    "datasets": "2.21.0",
+    "tokenizers": "0.20.1",
+    "flash_attn": "2.6.3",
+    "numpy": "1.26.4",
+    "triton": "2.1.0",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "0.26.5",
+    "cuda_available": true,
+    "torch_cuda": "12.1",
+    "cudnn": 8902,
+    "gpu_name": "NVIDIA L40",
+    "gpu_total_memory_GiB": 44.42,
+    "gpu_count_visible": 1,
+    "nvidia_smi": "NVIDIA L40, 610.43.02, 46068 MiB, 2490 MHz, 300.00 W",
+    "slurm": {
+      "SLURM_SUBMIT_DIR": "$REPO",
+      "SLURM_JOB_PARTITION": "gpu",
+      "SLURM_CPUS_PER_TASK": "10",
+      "SLURM_MEM_PER_NODE": "61440",
+      "SLURM_JOB_ID": "1643641",
+      "SLURM_JOB_NAME": "bench",
+      "SLURM_JOB_NODELIST": "sea008"
+    },
+    "env_vars": {
+      "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+      "CUDA_VISIBLE_DEVICES": "0",
+      "HF_HOME": "$WORK_ROOT/hf_home",
+      "HF_DATASETS_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_HUB_OFFLINE": "1",
+      "CUBLAS_WORKSPACE_CONFIG": null,
+      "OMP_NUM_THREADS": null
+    }
+  },
+  "config": {
+    "stage": "s2_bench_redpajama",
+    "purpose": "time",
+    "model_family": "llama",
+    "model_path": "$JENGA_AE_DIR/checkpoints/llama2",
+    "model_tag": "llama2-7b",
+    "method": "lora",
+    "seq_len": 4096,
+    "inputs": "$WORK_ROOT/data/redpajama/llama2/redpajama_bench_L4096.json",
+    "trial": 0,
+    "warmup": 2,
+    "measure": 3,
+    "predictor_dir": "$JENGA_AE_DIR/checkpoints/predictor",
+    "policy": "fixed",
+    "sparse": 0.4,
+    "jenga_mlp_mode": null,
+    "allow_random_opt_predictor": false,
+    "grad_ckpt": false,
+    "record_retention": false,
+    "seed": 42,
+    "name_suffix": "",
+    "optimizer": {
+      "name": "torch.optim.AdamW",
+      "lr": 2e-05,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "scheduler": "constant_with_warmup",
+      "warmup_steps": 20,
+      "max_grad_norm": 1.0
+    },
+    "batch_size": 1,
+    "grad_accum": 1,
+    "precision": "bf16 weights + bf16 autocast (HF Trainer --bf16)"
+  },
+  "upstream": {
+    "url": "https://github.com/Pairshoe/Jenga-AE",
+    "dir": "$WORK_ROOT/Jenga-AE-pinned",
+    "expected_commit": "23764a675c8a85ab5af546f4f0ea7c241550b335",
+    "commit": "23764a675c8a85ab5af546f4f0ea7c241550b335",
+    "commit_matches": true,
+    "modified_files": {
+      "src/jenga/models/modeling_llama.py": "08f10419d4aaf88ee0efa91cc62fa363198b6566c4adf88103465338ec361ba7",
+      "src/jenga/selection_hook.py": "a996ced5155aa098dcf533460c6baf3c2cedbf897d694e890229c81dfee437c8"
+    },
+    "core_patch_applied": true,
+    "optional_predictor_fix_patch_applied": false,
+    "legacy_novelty_code_present": false,
+    "jenga_src_sha256": "a89d8d03970d749de62bf12e2fc0861454b0168a305c8af6d2f16142298cd0c3",
+    "jenga_src_files": 30,
+    "selection_hook_sha256": "a996ced5155aa098dcf533460c6baf3c2cedbf897d694e890229c81dfee437c8",
+    "patch_files": {
+      "core/0001-selection-policy-hook.patch": "6a192eacf0953847f807221dc37594307def4b6858eb6699b3d1b2f6b9fb4d20",
+      "optional-predictor-training/0101-predictor-training-fixes.patch": "a139ab21e47c87b5b46aa1f5658eab69557c59066900b3b7c93abcc32558eb1a",
+      "optional-predictor-training/0102-flash-block-head-dim.patch": "e4a6f4d4fd189cf0b93bb2a4eb45a489c09a73d555bc7f70abcbf7e6e5602805"
+    }
+  },
+  "inputs": {
+    "artifact": "redpajama_bench_L4096.json",
+    "json_sha256": "3f08bdbdff126f5eaf31ed1ad4c8ed088134ca855ebd0e822f76e4970189744f",
+    "tokens_sha256": "7ec7ff75893d830cfd4436629411f56ccfc606662f8a8b04452ad24e8ee32194",
+    "dataset": "togethercomputer/RedPajama-Data-1T-Sample (authors' local copy)",
+    "dataset_config": null,
+    "dataset_revision": "local tree sha256 d9fb4f7515114a623c34cdc3cf73ccc46af262b86ec2d06067011497a9a44275 (12 files)",
+    "split": "train",
+    "purpose": "memory-timing-benchmark (original reproduction)",
+    "tokenizer_tag": "llama2",
+    "chunk_len": 4096,
+    "selection_seed": null,
+    "n_tokens": 20133265
+  },
+  "chunk_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "model": {
+    "model_family": "llama",
+    "method": "lora",
+    "model_path": "$JENGA_AE_DIR/checkpoints/llama2",
+    "seq_len": 4096,
+    "dtype": "torch.bfloat16",
+    "attn_implementation": "flash_attention_2",
+    "rope_scaling": null,
+    "tokenizer": {
+      "special_tokens_added": {
+        "pad_token": "[PAD]",
+        "cls_token": "<<BEGIN>>",
+        "sep_token": "<<END>>",
+        "additional_special_tokens": [
+          "[INST]",
+          "[/INST]"
+        ]
+      },
+      "num_new_tokens": 5,
+      "vocab_size_after": 32005
+    },
+    "lora_init_sha256": "c147d0ca5b3c252ce0b9c2fe475eb5ee01377a9f598357d56219ee08d1db12e7",
+    "lora_tensors": 256,
+    "trainable_params": 8388608,
+    "lora_config": {
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0,
+      "bias": "none",
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ]
+    }
+  },
+  "policy": {
+    "policy": "fixed (authors)",
+    "sparse": 0.4
+  }
+}

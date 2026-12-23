@@ -1,0 +1,7 @@
+ok	0	python scripts/prep_pubmed.py --source local --local_root $WORK_ROOT/data/raw/pubmed/66e9cb45550d76e3c55703d0b55694c2ba988b00 --config section --tokenizer $JENGA_AE_DIR/checkpoints/llama2 --tag llama2 --out $WORK_ROOT/data/pubmed
+ok	0	python scripts/prep_redpajama_bench.py --tokenizer $JENGA_AE_DIR/checkpoints/llama2 --tag llama2 --rp_dir $JENGA_AE_DIR/dataset/RedPajama-Data-1T-Sample --out $WORK_ROOT/data/redpajama
+ok	0	python scripts/prep_pubmed.py --source local --local_root $WORK_ROOT/data/raw/pubmed/66e9cb45550d76e3c55703d0b55694c2ba988b00 --config section --tokenizer $JENGA_AE_DIR/checkpoints/opt-1.3b --tag opt --out $WORK_ROOT/data/pubmed
+ok	0	python scripts/prep_redpajama_bench.py --tokenizer $JENGA_AE_DIR/checkpoints/opt-1.3b --tag opt --rp_dir $JENGA_AE_DIR/dataset/RedPajama-Data-1T-Sample --out $WORK_ROOT/data/redpajama
+ok	0	python scripts/make_pg19_subset.py --src $JENGA_AE_DIR/dataset/PPL/test_pg19.bin --tokens 2000000 --out $WORK_ROOT/data/pg19 --tag llama2
+ok	0	python scripts/make_pg19_subset.py --src $JENGA_AE_DIR/dataset/PPL/test_pg19.bin --tokens 122880 --out $WORK_ROOT/data/pg19 --tag llama2
+ok	0	python scripts/validate_data.py $WORK_ROOT/data/pubmed/llama2 $WORK_ROOT/data/redpajama/llama2 $WORK_ROOT/data/pubmed/opt $WORK_ROOT/data/redpajama/opt $WORK_ROOT/data/pg19/llama2

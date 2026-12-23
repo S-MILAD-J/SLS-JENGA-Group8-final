@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "experiment_id": "s5_ppl_finetuned_pubmed_densemlp__ft-jenga-adaptive-seed1-L8192__20261222T133603Z__1647256__34a5",
+  "stage": "s5_ppl_finetuned_pubmed_densemlp",
+  "name": "ft-jenga-adaptive-seed1-L8192",
+  "start_time_utc": "2026-12-22T13:36:03.288191+00:00",
+  "command": [
+    "scripts/eval_ppl.py",
+    "--stage",
+    "s5_ppl_finetuned_pubmed_densemlp",
+    "--name",
+    "ft-jenga-adaptive-seed1",
+    "--base_model",
+    "$JENGA_AE_DIR/checkpoints/llama2",
+    "--adapter",
+    "$WORK_ROOT/runs/s5_finetune_pubmed_densemlp/s5_finetune_pubmed_densemlp__jenga-adaptive-L8192-seed1__20261222T121654Z__1647250__7360/adapter",
+    "--adapter_origin",
+    "finetuned",
+    "--adapter_run",
+    "$WORK_ROOT/runs/s5_finetune_pubmed_densemlp/s5_finetune_pubmed_densemlp__jenga-adaptive-L8192-seed1__20261222T121654Z__1647250__7360",
+    "--data",
+    "$WORK_ROOT/data/pubmed/llama2/pubmed_test_ppl_2M.json",
+    "--seq_len",
+    "8192"
+  ],
+  "cwd": "$REPO",
+  "code": {
+    "repo_root": "$REPO",
+    "git_commit": null,
+    "source_sha256": "106548ad406b16818fd0f75c45653df30fe041db36a77590a355d803d1789bb0",
+    "source_files_hashed": 88
+  },
+  "software": {
+    "python": "3.10.8",
+    "platform": "Linux-5.14.0-427.20.1.el9_4.x86_64-x86_64-with-glibc2.34",
+    "hostname": "sea012.blythe.scrtp.warwick.ac.uk",
+    "torch": "2.1.2+cu121",
+    "transformers": "4.45.2",
+    "peft": "0.13.2",
+    "accelerate": "0.34.2",
+    "datasets": "2.21.0",
+    "tokenizers": "0.20.1",
+    "flash_attn": "2.6.3",
+    "numpy": "1.26.4",
+    "triton": "2.1.0",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "0.26.5",
+    "cuda_available": true,
+    "torch_cuda": "12.1",
+    "cudnn": 8902,
+    "gpu_name": "NVIDIA L40",
+    "gpu_total_memory_GiB": 44.42,
+    "gpu_count_visible": 1,
+    "nvidia_smi": "NVIDIA L40, 610.43.02, 46068 MiB, 2490 MHz, 300.00 W",
+    "slurm": {
+      "SLURM_SUBMIT_DIR": "$REPO",
+      "SLURM_JOB_PARTITION": "gpu",
+      "SLURM_CPUS_PER_TASK": "10",
+      "SLURM_MEM_PER_NODE": "61440",
+      "SLURM_JOB_ID": "1647256",
+      "SLURM_JOB_NAME": "s5-ppl-densemlp",
+      "SLURM_JOB_NODELIST": "sea012"
+    },
+    "env_vars": {
+      "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+      "CUDA_VISIBLE_DEVICES": "0",
+      "HF_HOME": "$WORK_ROOT/hf_home",
+      "HF_DATASETS_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_HUB_OFFLINE": "1",
+      "CUBLAS_WORKSPACE_CONFIG": null,
+      "OMP_NUM_THREADS": null
+    }
+  },
+  "config": {
+    "stage": "s5_ppl_finetuned_pubmed_densemlp",
+    "name": "ft-jenga-adaptive-seed1",
+    "base_model": "$JENGA_AE_DIR/checkpoints/llama2",
+    "adapter": "$WORK_ROOT/runs/s5_finetune_pubmed_densemlp/s5_finetune_pubmed_densemlp__jenga-adaptive-L8192-seed1__20261222T121654Z__1647250__7360/adapter",
+    "no_adapter": false,
+    "adapter_origin": "finetuned",
+    "adapter_run": "$WORK_ROOT/runs/s5_finetune_pubmed_densemlp/s5_finetune_pubmed_densemlp__jenga-adaptive-L8192-seed1__20261222T121654Z__1647250__7360",
+    "data": "$WORK_ROOT/data/pubmed/llama2/pubmed_test_ppl_2M.json",
+    "raw_bin": false,
+    "seq_len": 8192,
+    "stride": 10240,
+    "max_tokens": 0,
+    "protocol": "authors-ppl.py"
+  },
+  "upstream": {
+    "url": "https://github.com/Pairshoe/Jenga-AE",
+    "dir": "$WORK_ROOT/Jenga-AE-pinned",
+    "expected_commit": "23764a675c8a85ab5af546f4f0ea7c241550b335",
+    "commit": "23764a675c8a85ab5af546f4f0ea7c241550b335",
+    "commit_matches": true,
+    "modified_files": {
+      "src/jenga/models/modeling_llama.py": "08f10419d4aaf88ee0efa91cc62fa363198b6566c4adf88103465338ec361ba7",
+      "src/jenga/selection_hook.py": "a996ced5155aa098dcf533460c6baf3c2cedbf897d694e890229c81dfee437c8"
+    },
+    "core_patch_applied": true,
+    "optional_predictor_fix_patch_applied": false,
+    "legacy_novelty_code_present": false,
+    "jenga_src_sha256": "a89d8d03970d749de62bf12e2fc0861454b0168a305c8af6d2f16142298cd0c3",
+    "jenga_src_files": 30,
+    "selection_hook_sha256": "a996ced5155aa098dcf533460c6baf3c2cedbf897d694e890229c81dfee437c8",
+    "patch_files": {
+      "core/0001-selection-policy-hook.patch": "6a192eacf0953847f807221dc37594307def4b6858eb6699b3d1b2f6b9fb4d20",
+      "optional-predictor-training/0101-predictor-training-fixes.patch": "a139ab21e47c87b5b46aa1f5658eab69557c59066900b3b7c93abcc32558eb1a",
+      "optional-predictor-training/0102-flash-block-head-dim.patch": "e4a6f4d4fd189cf0b93bb2a4eb45a489c09a73d555bc7f70abcbf7e6e5602805"
+    }
+  },
+  "authors_ppl_py_sha256": "4bccace87ac83095a8e048066378c2e39a5981c06342d1ca29f11760b29eb7eb",
+  "inputs": {
+    "artifact": "pubmed_test_ppl_2M.json",
+    "json_sha256": "a50bbf6da40f1adc9617deabdb14e74a7a50dd2c2db6085a5a75b256c0048dc1",
+    "tokens_sha256": "c86450760a1971e4c816e3161c9d2cdfd43f5c12c4fe644905060cedf3071294",
+    "dataset": "ccdv/pubmed-summarization",
+    "dataset_config": "section",
+    "dataset_revision": "66e9cb45550d76e3c55703d0b55694c2ba988b00",
+    "split": "test",
+    "purpose": "perplexity",
+    "tokenizer_tag": "llama2",
+    "chunk_len": null,
+    "selection_seed": 1234,
+    "n_tokens": 2000000
+  },
+  "adapter_run": {
+    "dir": "$WORK_ROOT/runs/s5_finetune_pubmed_densemlp/s5_finetune_pubmed_densemlp__jenga-adaptive-L8192-seed1__20261222T121654Z__1647250__7360",
+    "experiment_id": "s5_finetune_pubmed_densemlp__jenga-adaptive-L8192-seed1__20261222T121654Z__1647250__7360"
+  },
+  "adapter": {
+    "adapter_dir": "$WORK_ROOT/runs/s5_finetune_pubmed_densemlp/s5_finetune_pubmed_densemlp__jenga-adaptive-L8192-seed1__20261222T121654Z__1647250__7360/adapter",
+    "weights_file": "adapter_model.safetensors",
+    "files": {
+      "README.md": {
+        "bytes": 5135,
+        "sha256": "8840a4f0d3a660b2f72603f8450a16ecd585bc0d2d63df5b3e149174db302113"
+      },
+      "adapter_config.json": {
+        "bytes": 711,
+        "sha256": "240554d0f5c62249dc9fd10619697d7b57d127270d46c8d561627169b3129246"
+      },
+      "adapter_model.safetensors": {
+        "bytes": 33588528,
+        "sha256": "6c51e0f94e59b5381f9a2300e1b1b967aee0a0c68cb7c484bca54a6cfcb80db6"
+      }
+    },
+    "tensor_count": 256,
+    "lora_tensor_count": 256,
+    "non_lora_tensors": [],
+    "parameter_count": 8388608,
+    "lora_parameter_count": 8388608,
+    "r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0,
+    "target_modules": [
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "v_proj"
+    ],
+    "modules_to_save": null,
+    "base_model_name_or_path": "$JENGA_AE_DIR/checkpoints/llama2",
+    "peft_type": "LORA",
+    "state_sha256": "5cd3f9c3718d84022f42c6081110b38fae241fd167134f19c36ab20f46bc0fa2",
+    "extra_files_not_loaded_by_peft": [],
+    "verified_loaded": true,
+    "pin_verified": null
+  },
+  "rope_scaling": {
+    "type": "linear",
+    "factor": 2.0
+  }
+}

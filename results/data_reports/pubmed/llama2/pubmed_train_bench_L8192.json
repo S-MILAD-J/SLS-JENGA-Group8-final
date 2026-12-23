@@ -1,0 +1,110 @@
+{
+  "dataset": "ccdv/pubmed-summarization",
+  "dataset_config": "section",
+  "dataset_revision": "66e9cb45550d76e3c55703d0b55694c2ba988b00",
+  "dataset_source": {
+    "source": "local-parquet",
+    "root": "$WORK_ROOT/data/raw/pubmed/66e9cb45550d76e3c55703d0b55694c2ba988b00",
+    "resolved_sha": "66e9cb45550d76e3c55703d0b55694c2ba988b00",
+    "files": {
+      "train": [
+        {
+          "path": "section/train/0000.parquet",
+          "sha256": "bfce0133825830eeaa32d06eec442f1f85270c288bc8288f2604592a02b1a2f9"
+        },
+        {
+          "path": "section/train/0001.parquet",
+          "sha256": "7bcd281e86f1a9a4e56e7892568d7b4351a8e07cadc6a565a1be23278ccd31d3"
+        },
+        {
+          "path": "section/train/0002.parquet",
+          "sha256": "7aeee964d8e0e34c31c9abbf43035159ba118475576b8e114a01b401fa578175"
+        },
+        {
+          "path": "section/train/0003.parquet",
+          "sha256": "1d4b498f89ee6ffe36b18b8e5ce03a74cf01b16279de97f26de074421d8bcea3"
+        },
+        {
+          "path": "section/train/0004.parquet",
+          "sha256": "b46f6df0703c2840ffb65abada953fad9dd9041f5293b6d9c7d454c793df24a3"
+        }
+      ],
+      "validation": [
+        {
+          "path": "section/validation/0000.parquet",
+          "sha256": "118ab3453ef928a86bc51e790d36245225b830629512384388275261a0b7cd8a"
+        }
+      ],
+      "test": [
+        {
+          "path": "section/test/0000.parquet",
+          "sha256": "2a3a6a3c5d2afb7eb7839d0fc941cca45b2dce1f4ec798e6bfa79682f2c62c32"
+        }
+      ]
+    }
+  },
+  "field": "article (abstract ignored)",
+  "tokenizer_tag": "llama2",
+  "tokenizer": {
+    "class": "LlamaTokenizerFast",
+    "name_or_path": "$JENGA_AE_DIR/checkpoints/llama2",
+    "vocab_size": 32000,
+    "len": 32000,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "transformers": "4.45.2",
+    "tokenizers": "0.20.1",
+    "sha256_tokenizer.json": "bcd04f0eadf90287bd26e1a183ac487d8a141b09b06aecb7725bbdd343640f2e",
+    "sha256_tokenizer.model": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+    "sha256_tokenizer_config.json": "f514e7c3008881b6ba7e6a0cdb44c71ce47dc335920dac143ae7bc788197e53a"
+  },
+  "selection_seed": 1234,
+  "created_utc": "2026-12-20T23:57:12.865806+00:00",
+  "script": "scripts/prep_pubmed.py",
+  "script_sha256": "0502186b45f8c941ef94d249d00c34d0afb0d29dcef994546706cbfe9f952538",
+  "boundary_handling": "[BOS] d1 [EOS] d2 [EOS] ... ; each doc tokenised with add_special_tokens=False (equivalent to the authors' tokenizer(eos.join(texts)))",
+  "packing": "consecutive fixed-length chunks of the stream, no padding, incomplete tail dropped",
+  "split": "train",
+  "purpose": "memory-timing-benchmark",
+  "chunk_len": 8192,
+  "n_chunks": 60,
+  "note": "documents disjoint from the fine-tuning subset; trial t uses chunks [t*steps_per_trial, (t+1)*steps_per_trial) for EVERY method",
+  "composition": {
+    "n_chunks": 60,
+    "chunk_len": 8192,
+    "docs_per_chunk_mean": 2.8666666666666667,
+    "docs_per_chunk_max": 6,
+    "docs_per_chunk_hist": {
+      "1": 6,
+      "2": 17,
+      "3": 21,
+      "4": 13,
+      "5": 1,
+      "6": 2
+    },
+    "largest_single_doc_share_mean": 0.615313720703125,
+    "largest_single_doc_share_median": 0.557373046875,
+    "chunks_entirely_inside_one_document": 6,
+    "chunks_entirely_inside_one_document_frac": 0.1,
+    "chunks_with_largest_doc_share_ge_0.5_frac": 0.7
+  },
+  "n_tokens": 495385,
+  "n_docs": 113,
+  "files": {
+    "tokens.bin": {
+      "path": "pubmed_train_bench_L8192.tokens.bin",
+      "sha256": "fdd2bb130f8ccb326e433afa917279cacc03690cdb72152cd019ae7143049b63",
+      "bytes": 990770
+    },
+    "docs.npy": {
+      "path": "pubmed_train_bench_L8192.docs.npy",
+      "sha256": "276115076f36e0931903191e4f6138d8d85b337db0a50289c7ffbca30e0301f6",
+      "bytes": 2840
+    },
+    "chunks.npy": {
+      "path": "pubmed_train_bench_L8192.chunks.npy",
+      "sha256": "b66496154467b335c665feaf33cec45a2d292d1193517a4a06aee31803b33f99",
+      "bytes": 608
+    }
+  }
+}

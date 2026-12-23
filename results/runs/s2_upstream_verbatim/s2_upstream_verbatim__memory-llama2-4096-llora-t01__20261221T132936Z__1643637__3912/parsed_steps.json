@@ -1,0 +1,23 @@
+[
+  {
+    "when": "before",
+    "phase": "forward",
+    "alloc_MiB": 12884.6962890625,
+    "peak_MiB": 12884.6962890625,
+    "reserved_MiB": 12894.0
+  },
+  {
+    "when": "after",
+    "phase": "forward",
+    "alloc_MiB": 42671.6845703125,
+    "peak_MiB": 44719.6845703125,
+    "reserved_MiB": 44956.0
+  },
+  {
+    "when": "before",
+    "phase": "backward",
+    "alloc_MiB": 38075.6064453125,
+    "peak_MiB": 42671.6845703125,
+    "reserved_MiB": 44956.0
+  }
+]

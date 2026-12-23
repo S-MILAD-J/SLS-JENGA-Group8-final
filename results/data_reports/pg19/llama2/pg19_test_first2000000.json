@@ -1,0 +1,26 @@
+{
+  "dataset": "PG19 test (authors' dataset/PPL/test_pg19.bin)",
+  "dataset_revision": "source sha256 e47b79a69b0cb124feda756654538ab015ba5210e467d7167268f5725a8245e4",
+  "source_tokens": 11337755,
+  "split": "test",
+  "purpose": "perplexity",
+  "selection": "first 2000000 tokens of the authors' file",
+  "selection_seed": null,
+  "tokenizer_tag": "llama2",
+  "chunk_len": null,
+  "created_utc": "2026-12-21T00:30:49.879668+00:00",
+  "n_tokens": 2000000,
+  "n_docs": 0,
+  "files": {
+    "tokens.bin": {
+      "path": "pg19_test_first2000000.tokens.bin",
+      "sha256": "b0650fc9ea6c708edfa6de7b2996e7a84b49ba59fab015839bf72a0e474d3372",
+      "bytes": 4000000
+    },
+    "docs.npy": {
+      "path": "pg19_test_first2000000.docs.npy",
+      "sha256": "09335c7d428a982a1579c2e4ed7b3c0906514ef4adc62fc1aa06cf7af47d2f32",
+      "bytes": 128
+    }
+  }
+}

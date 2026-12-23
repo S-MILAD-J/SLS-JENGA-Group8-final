@@ -1,0 +1,16 @@
+[run] experiment_id=s2_upstream_verbatim__time-llama2-4096-base-t02__20261221T133837Z__1643640__5d42
+[run] dir=$WORK_ROOT/runs/s2_upstream_verbatim/s2_upstream_verbatim__time-llama2-4096-base-t02__20261221T133837Z__1643640__5d42
+[verbatim] (cd $WORK_ROOT/runs/s2_upstream_verbatim/s2_upstream_verbatim__time-llama2-4096-base-t02__20261221T133837Z__1643640__5d42/sandbox && bash scripts/end2end-time/llama-base.sh llama2 4096 False l40)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.07s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.11s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.25s/it]
+max_steps is given, it will override any value given in num_train_epochs
+
+  0%|          | 0/2400 [00:00<?, ?it/s]
+  0%|          | 1/2400 [00:01<58:40,  1.47s/it]
+  0%|          | 2/2400 [00:02<53:42,  1.34s/it]
+  0%|          | 3/2400 [00:03<52:08,  1.31s/it]
+  0%|          | 3/2400 [00:05<1:09:50,  1.75s/it]
+

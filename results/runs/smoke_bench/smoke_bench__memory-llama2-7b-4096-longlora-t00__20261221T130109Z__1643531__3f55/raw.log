@@ -1,0 +1,5 @@
+[run] experiment_id=smoke_bench__memory-llama2-7b-4096-longlora-t00__20261221T130109Z__1643531__3f55
+[run] dir=$WORK_ROOT/runs/smoke_bench/smoke_bench__memory-llama2-7b-4096-longlora-t00__20261221T130109Z__1643531__3f55
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|#####     | 1/2 [00:03<00:03,  3.82s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:05<00:00,  2.28s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:05<00:00,  2.51s/it]
+[step 0 warmup] loss=4.4626 fwd=723.8 bwd=682.1 opt=32.4 wall=1460.6 ms | after-fwd=39.67 peak=39.70 reserved=40.65 GiB
+[step 1] loss=3.7514 fwd=514.5 bwd=675.6 opt=0.5 wall=1190.8 ms | after-fwd=39.74 peak=39.77 reserved=41.14 GiB

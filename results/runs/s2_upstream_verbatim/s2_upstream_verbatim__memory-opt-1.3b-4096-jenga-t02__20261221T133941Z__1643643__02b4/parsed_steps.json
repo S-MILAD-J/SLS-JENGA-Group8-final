@@ -1,0 +1,170 @@
+[
+  {
+    "when": "before",
+    "phase": "forward",
+    "alloc_MiB": 2613.92626953125,
+    "peak_MiB": 2613.92626953125,
+    "reserved_MiB": 2618.0
+  },
+  {
+    "when": "after",
+    "phase": "forward",
+    "alloc_MiB": 8950.1005859375,
+    "peak_MiB": 8950.1005859375,
+    "reserved_MiB": 8980.0
+  },
+  {
+    "when": "before",
+    "phase": "backward",
+    "alloc_MiB": 7882.1005859375,
+    "peak_MiB": 8950.1005859375,
+    "reserved_MiB": 8980.0
+  },
+  {
+    "when": "after",
+    "phase": "backward",
+    "alloc_MiB": 2642.1767578125,
+    "peak_MiB": 8904.04443359375,
+    "reserved_MiB": 9200.0
+  },
+  {
+    "when": "before",
+    "phase": "step",
+    "alloc_MiB": 2642.17724609375,
+    "peak_MiB": 2642.1796875,
+    "reserved_MiB": 9200.0
+  },
+  {
+    "when": "after",
+    "phase": "step",
+    "alloc_MiB": 2666.17724609375,
+    "peak_MiB": 2678.17724609375,
+    "reserved_MiB": 9228.0
+  },
+  {
+    "when": "before",
+    "phase": "forward",
+    "alloc_MiB": 2654.17724609375,
+    "peak_MiB": 2666.17724609375,
+    "reserved_MiB": 9228.0
+  },
+  {
+    "when": "after",
+    "phase": "forward",
+    "alloc_MiB": 8982.2265625,
+    "peak_MiB": 8982.2265625,
+    "reserved_MiB": 9228.0
+  },
+  {
+    "when": "before",
+    "phase": "backward",
+    "alloc_MiB": 7914.2265625,
+    "peak_MiB": 8982.2265625,
+    "reserved_MiB": 9228.0
+  },
+  {
+    "when": "after",
+    "phase": "backward",
+    "alloc_MiB": 2666.177734375,
+    "peak_MiB": 8928.04541015625,
+    "reserved_MiB": 9248.0
+  },
+  {
+    "when": "before",
+    "phase": "step",
+    "alloc_MiB": 2666.17724609375,
+    "peak_MiB": 2666.18017578125,
+    "reserved_MiB": 9248.0
+  },
+  {
+    "when": "after",
+    "phase": "step",
+    "alloc_MiB": 2666.17724609375,
+    "peak_MiB": 2678.17724609375,
+    "reserved_MiB": 9248.0
+  },
+  {
+    "when": "before",
+    "phase": "forward",
+    "alloc_MiB": 2654.17724609375,
+    "peak_MiB": 2666.17724609375,
+    "reserved_MiB": 9248.0
+  },
+  {
+    "when": "after",
+    "phase": "forward",
+    "alloc_MiB": 8982.2265625,
+    "peak_MiB": 8982.2265625,
+    "reserved_MiB": 9248.0
+  },
+  {
+    "when": "before",
+    "phase": "backward",
+    "alloc_MiB": 7914.2265625,
+    "peak_MiB": 8982.2265625,
+    "reserved_MiB": 9248.0
+  },
+  {
+    "when": "after",
+    "phase": "backward",
+    "alloc_MiB": 2666.177734375,
+    "peak_MiB": 8928.04541015625,
+    "reserved_MiB": 9248.0
+  },
+  {
+    "when": "before",
+    "phase": "step",
+    "alloc_MiB": 2666.17724609375,
+    "peak_MiB": 2666.18017578125,
+    "reserved_MiB": 9248.0
+  },
+  {
+    "when": "after",
+    "phase": "step",
+    "alloc_MiB": 2666.17724609375,
+    "peak_MiB": 2678.17724609375,
+    "reserved_MiB": 9248.0
+  },
+  {
+    "when": "before",
+    "phase": "forward",
+    "alloc_MiB": 2654.17724609375,
+    "peak_MiB": 2666.17724609375,
+    "reserved_MiB": 9248.0
+  },
+  {
+    "when": "after",
+    "phase": "forward",
+    "alloc_MiB": 8982.2265625,
+    "peak_MiB": 8982.2265625,
+    "reserved_MiB": 9248.0
+  },
+  {
+    "when": "before",
+    "phase": "backward",
+    "alloc_MiB": 7914.2265625,
+    "peak_MiB": 8982.2265625,
+    "reserved_MiB": 9248.0
+  },
+  {
+    "when": "after",
+    "phase": "backward",
+    "alloc_MiB": 2666.177734375,
+    "peak_MiB": 8928.04541015625,
+    "reserved_MiB": 9248.0
+  },
+  {
+    "when": "before",
+    "phase": "step",
+    "alloc_MiB": 2666.17724609375,
+    "peak_MiB": 2666.18017578125,
+    "reserved_MiB": 9248.0
+  },
+  {
+    "when": "after",
+    "phase": "step",
+    "alloc_MiB": 2666.17724609375,
+    "peak_MiB": 2678.17724609375,
+    "reserved_MiB": 9248.0
+  }
+]

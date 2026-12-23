@@ -1,0 +1,32 @@
+[run] experiment_id=s5_smoke__lora-L8192-seed42__20261221T130526Z__1643531__4976
+[run] dir=$WORK_ROOT/runs/s5_smoke/s5_smoke__lora-L8192-seed42__20261221T130526Z__1643531__4976
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|#####     | 1/2 [00:03<00:03,  3.18s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:04<00:00,  1.97s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:04<00:00,  2.15s/it]
+max_steps is given, it will override any value given in num_train_epochs
+  0%|          | 0/5 [00:00<?, ?it/s] 20%|##        | 1/5 [00:04<00:17,  4.46s/it]                                             {'loss': 1.4169, 'grad_norm': 0.15750668942928314, 'learning_rate': 1.0000000000000002e-06, 'epoch': 0.2}
+ 20%|##        | 1/5 [00:04<00:17,  4.46s/it] 40%|####      | 2/5 [00:08<00:12,  4.28s/it]                                             {'loss': 1.3582, 'grad_norm': 0.3487181067466736, 'learning_rate': 2.0000000000000003e-06, 'epoch': 0.4}
+ 40%|####      | 2/5 [00:08<00:12,  4.28s/it] 60%|######    | 3/5 [00:12<00:08,  4.23s/it]                                             {'loss': 0.4853, 'grad_norm': 0.8269776701927185, 'learning_rate': 3e-06, 'epoch': 0.6}
+ 60%|######    | 3/5 [00:12<00:08,  4.23s/it] 80%|########  | 4/5 [00:16<00:04,  4.21s/it]                                             {'loss': 1.3872, 'grad_norm': 0.2648533582687378, 'learning_rate': 4.000000000000001e-06, 'epoch': 0.8}
+ 80%|########  | 4/5 [00:16<00:04,  4.21s/it]100%|##########| 5/5 [00:21<00:00,  4.20s/it]                                             {'loss': 1.5376, 'grad_norm': 0.20392821729183197, 'learning_rate': 5e-06, 'epoch': 1.0}
+100%|##########| 5/5 [00:21<00:00,  4.20s/it]                                             {'train_runtime': 21.1657, 'train_samples_per_second': 0.236, 'train_steps_per_second': 0.236, 'train_loss': 1.2370248556137085, 'epoch': 1.0}
+100%|##########| 5/5 [00:21<00:00,  4.20s/it]100%|##########| 5/5 [00:21<00:00,  4.23s/it]
+{
+  "label": "lora",
+  "seed": 42,
+  "seq_len": 8192,
+  "steps": 5,
+  "policy": "fixed",
+  "sparse": null,
+  "final_train_loss_mean": 1.2370248556137085,
+  "last_step_loss": 1.5376,
+  "mean_loss_last_50": 1.2370400000000001,
+  "mean_step_time_s_excl_first5": 4.230539316684007,
+  "finetune_peak_alloc_GiB_gradckpt": 17.84489870071411,
+  "finetune_peak_reserved_GiB_gradckpt": 18.966796875,
+  "train_runtime_s": 21.1657,
+  "adapter_dir": "$WORK_ROOT/runs/s5_smoke/s5_smoke__lora-L8192-seed42__20261221T130526Z__1643531__4976/adapter",
+  "lora_init_sha256": "c147d0ca5b3c252ce0b9c2fe475eb5ee01377a9f598357d56219ee08d1db12e7",
+  "sample_order_sha256": "b467e0a1145d9c7d8264678152c9e23a489bb470a479322c7f3ac0e39caff535",
+  "predictor_sha256": null,
+  "predictor_unchanged_after_training": null,
+  "fallback_note": null
+}

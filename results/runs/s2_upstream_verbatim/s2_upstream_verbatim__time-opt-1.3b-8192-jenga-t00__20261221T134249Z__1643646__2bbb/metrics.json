@@ -1,0 +1,16 @@
+{
+  "purpose": "time",
+  "model": "opt-1.3b",
+  "method": "jenga",
+  "seq_len": 8192,
+  "trial": 0,
+  "authors_plot_metric_last_total_ms": 600.9386308193207,
+  "total_ms_per_step": [
+    803.9550952911377,
+    599.5005528926849,
+    604.0526239871979,
+    600.9386308193207
+  ],
+  "mean_total_ms_steps_2_to_4": 601.4972692330679,
+  "n_steps_logged": 4
+}

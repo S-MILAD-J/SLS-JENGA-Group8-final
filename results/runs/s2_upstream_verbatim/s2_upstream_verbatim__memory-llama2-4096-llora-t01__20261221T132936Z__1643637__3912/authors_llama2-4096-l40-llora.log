@@ -1,0 +1,3 @@
+before forward allocaiton: 12884.6962890625, peak memory: 12884.6962890625, reserve: 12894.0
+after forward allocaiton: 42671.6845703125, peak memory: 44719.6845703125, reserve: 44956.0
+before backward allocaiton: 38075.6064453125, peak memory: 42671.6845703125, reserve: 44956.0

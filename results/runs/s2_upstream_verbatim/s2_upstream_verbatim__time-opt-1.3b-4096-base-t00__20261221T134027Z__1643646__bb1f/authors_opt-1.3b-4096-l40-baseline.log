@@ -1,0 +1,9 @@
+original_num_embeddings: 2048
+original_embed_positions: torch.Size([2050, 2048])
+forward time: 261.44927978515625, backward time: 165.876953125, optimizer step time: 26.787839889526367, total time: 454.1140727996826
+{'loss': 2.7317, 'grad_norm': 2.971715211868286, 'learning_rate': 1.0000000000000002e-06, 'epoch': 0.0}
+forward time: 120.98143768310547, backward time: 155.99717712402344, optimizer step time: 2.6869120597839355, total time: 279.66552686691284
+{'loss': 2.8156, 'grad_norm': 3.889098882675171, 'learning_rate': 2.0000000000000003e-06, 'epoch': 0.0}
+forward time: 121.12210845947266, backward time: 157.10208129882812, optimizer step time: 2.3695359230041504, total time: 280.59372568130493
+{'loss': 3.2834, 'grad_norm': 4.378035545349121, 'learning_rate': 3e-06, 'epoch': 0.0}
+forward time: 121.6583023071289, backward time: 157.306884765625, optimizer step time: 2.839711904525757, total time: 281.80489897727966

@@ -1,0 +1,7 @@
+{
+  "experiment_id": "s2_bench_redpajama__time-llama2-7b-8192-lora-t01__20261221T133809Z__1643642__2511",
+  "status": "oom",
+  "updated_utc": "2026-12-21T13:38:30.999451+00:00",
+  "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacty of 44.42 GiB of which 46.12 MiB is free. Including non-PyTorch memory, this process has 44.37 GiB memory in use. Of the allocated memory 43.84 GiB is allocated by PyTorch, and 25.83 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF",
+  "duration_s": 21.057401
+}

@@ -1,0 +1,16 @@
+{
+  "purpose": "time",
+  "model": "opt-1.3b",
+  "method": "base",
+  "seq_len": 8192,
+  "trial": 2,
+  "authors_plot_metric_last_total_ms": 682.4912593364716,
+  "total_ms_per_step": [
+    851.2894191741943,
+    676.5467455387115,
+    682.603434085846,
+    682.4912593364716
+  ],
+  "mean_total_ms_steps_2_to_4": 680.547146320343,
+  "n_steps_logged": 4
+}

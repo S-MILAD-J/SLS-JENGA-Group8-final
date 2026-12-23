@@ -1,0 +1,18 @@
+{
+  "purpose": "memory",
+  "model": "llama2",
+  "method": "jenga",
+  "seq_len": 8192,
+  "trial": 0,
+  "authors_plot_metric_last_reserved_GiB": 43.46484375,
+  "authors_oom_rule_lt10_reserve_lines": false,
+  "after_forward_alloc_GiB_per_step": [
+    42.86120796203613,
+    42.93164348602295,
+    42.93164348602295,
+    42.93164348602295
+  ],
+  "after_forward_alloc_GiB_last_step": 42.93164348602295,
+  "max_peak_alloc_GiB_any_phase": 42.93164348602295,
+  "n_steps_logged": 4
+}

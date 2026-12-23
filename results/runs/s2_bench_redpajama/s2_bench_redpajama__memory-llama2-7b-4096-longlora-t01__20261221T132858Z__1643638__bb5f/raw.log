@@ -1,0 +1,8 @@
+[run] experiment_id=s2_bench_redpajama__memory-llama2-7b-4096-longlora-t01__20261221T132858Z__1643638__bb5f
+[run] dir=$WORK_ROOT/runs/s2_bench_redpajama/s2_bench_redpajama__memory-llama2-7b-4096-longlora-t01__20261221T132858Z__1643638__bb5f
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|#####     | 1/2 [00:03<00:03,  3.83s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:05<00:00,  2.53s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:05<00:00,  2.73s/it]
+[step 0 warmup] loss=3.6191 fwd=670.9 bwd=690.6 opt=33.6 wall=1418.3 ms | after-fwd=39.67 peak=39.70 reserved=40.65 GiB
+[step 1 warmup] loss=3.8040 fwd=517.7 bwd=677.4 opt=0.5 wall=1195.8 ms | after-fwd=39.74 peak=39.77 reserved=41.14 GiB
+[step 2] loss=2.7924 fwd=518.0 bwd=679.6 opt=0.5 wall=1198.2 ms | after-fwd=39.74 peak=39.77 reserved=41.14 GiB
+[step 3] loss=3.9388 fwd=521.0 bwd=677.2 opt=0.5 wall=1198.9 ms | after-fwd=39.74 peak=39.77 reserved=41.14 GiB
+[step 4] loss=4.3980 fwd=525.1 bwd=676.1 opt=0.5 wall=1201.9 ms | after-fwd=39.74 peak=39.77 reserved=41.14 GiB

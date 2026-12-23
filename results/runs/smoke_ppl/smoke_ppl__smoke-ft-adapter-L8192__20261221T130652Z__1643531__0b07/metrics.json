@@ -1,0 +1,16 @@
+{
+  "val_loss": 1.5835144519805908,
+  "ppl_authors_formula": 4.87204314865808,
+  "ppl_exp": 4.872048338143426,
+  "val_acc": 0.6399924755096436,
+  "n_windows": 11,
+  "tokens_scored": 90112,
+  "tokens_in_stream": 122880,
+  "seq_len": 8192,
+  "stride": 10240,
+  "per_part_ppl": [
+    4.872048377990723
+  ],
+  "adapter_origin": "finetuned",
+  "adapter": "$WORK_ROOT/runs/s5_smoke/s5_smoke__jenga-adaptive-L8192-seed42__20261221T130607Z__1643531__0f22/adapter"
+}

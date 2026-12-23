@@ -1,0 +1,79 @@
+[run] experiment_id=s2_upstream_verbatim__memory-llama2-8192-llora-t00__20261221T133322Z__1643637__c004
+[run] dir=$WORK_ROOT/runs/s2_upstream_verbatim/s2_upstream_verbatim__memory-llama2-8192-llora-t00__20261221T133322Z__1643637__c004
+[verbatim] (cd $WORK_ROOT/runs/s2_upstream_verbatim/s2_upstream_verbatim__memory-llama2-8192-llora-t00__20261221T133322Z__1643637__c004/sandbox && bash scripts/end2end-memory/llama-llora.sh llama2 8192 l40)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.79s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.26s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.49s/it]
+
+Map (num_proc=4):   0%|          | 0/1000 [00:00<?, ? examples/s]Token indices sequence length is longer than the specified maximum sequence length for this model (4710400 > 8192). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (5013504 > 8192). Running this sequence through the model will result in indexing errors
+
+Map (num_proc=4):  25%|██▌       | 250/1000 [00:07<00:22, 33.03 examples/s]Token indices sequence length is longer than the specified maximum sequence length for this model (5308416 > 8192). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (5111808 > 8192). Running this sequence through the model will result in indexing errors
+
+Map (num_proc=4):  50%|█████     | 500/1000 [00:08<00:07, 70.82 examples/s]
+Map (num_proc=4):  75%|███████▌  | 750/1000 [00:08<00:02, 111.38 examples/s]
+Map (num_proc=4): 100%|██████████| 1000/1000 [00:09<00:00, 109.29 examples/s]
+max_steps is given, it will override any value given in num_train_epochs
+
+  0%|          | 0/2400 [00:00<?, ?it/s]Traceback (most recent call last):
+  File "$WORK_ROOT/runs/s2_upstream_verbatim/s2_upstream_verbatim__memory-llama2-8192-llora-t00__20261221T133322Z__1643637__c004/sandbox/src/experiment/end2end/memory/llama_llora.py", line 160, in <module>
+    train()
+  File "$WORK_ROOT/runs/s2_upstream_verbatim/s2_upstream_verbatim__memory-llama2-8192-llora-t00__20261221T133322Z__1643637__c004/sandbox/src/experiment/end2end/memory/llama_llora.py", line 155, in train
+    trainer.train(resume_from_checkpoint=False)
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/trainer/memory_profile.py", line 2052, in train
+    return inner_training_loop(
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/trainer/memory_profile.py", line 2388, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs)
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/trainer/memory_profile.py", line 3490, in training_step
+    loss = self.compute_loss(model, inputs)
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/trainer/memory_profile.py", line 3545, in compute_loss
+    outputs = model(**inputs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/accelerate/utils/operations.py", line 820, in forward
+    return model_forward(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/accelerate/utils/operations.py", line 808, in __call__
+    return convert_to_fp32(self.model_forward(*args, **kwargs))
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 16, in decorate_autocast
+    return func(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/peft/peft_model.py", line 1644, in forward
+    return self.base_model(
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/peft/tuners/tuners_utils.py", line 197, in forward
+    return self.model.forward(*args, **kwargs)
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/models/modeling_llama_llora.py", line 1220, in forward
+    outputs = self.model(
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/models/modeling_llama_llora.py", line 1031, in forward
+    layer_outputs = decoder_layer(
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/models/modeling_llama_llora.py", line 757, in forward
+    hidden_states = self.input_layernorm(hidden_states)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$WORK_ROOT/venv-jenga-sls/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$WORK_ROOT/Jenga-AE-pinned/src/jenga/models/modeling_llama_llora.py", line 126, in forward
+    hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 128.00 MiB. GPU 0 has a total capacty of 44.42 GiB of which 90.12 MiB is free. Including non-PyTorch memory, this process has 44.32 GiB memory in use. Of the allocated memory 43.71 GiB is allocated by PyTorch, and 117.79 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+
+  0%|          | 0/2400 [00:01<?, ?it/s]
+
+Traceback (most recent call last):
+  File "$REPO/scripts/run_upstream_verbatim.py", line 115, in main
+    raise RuntimeError("CUDA out of memory (authors' script)")
+RuntimeError: CUDA out of memory (authors' script)

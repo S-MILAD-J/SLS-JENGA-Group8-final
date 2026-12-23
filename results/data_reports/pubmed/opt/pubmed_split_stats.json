@@ -1,0 +1,219 @@
+{
+  "common": {
+    "dataset": "ccdv/pubmed-summarization",
+    "dataset_config": "section",
+    "dataset_revision": "66e9cb45550d76e3c55703d0b55694c2ba988b00",
+    "dataset_source": {
+      "source": "local-parquet",
+      "root": "$WORK_ROOT/data/raw/pubmed/66e9cb45550d76e3c55703d0b55694c2ba988b00",
+      "resolved_sha": "66e9cb45550d76e3c55703d0b55694c2ba988b00",
+      "files": {
+        "train": [
+          {
+            "path": "section/train/0000.parquet",
+            "sha256": "bfce0133825830eeaa32d06eec442f1f85270c288bc8288f2604592a02b1a2f9"
+          },
+          {
+            "path": "section/train/0001.parquet",
+            "sha256": "7bcd281e86f1a9a4e56e7892568d7b4351a8e07cadc6a565a1be23278ccd31d3"
+          },
+          {
+            "path": "section/train/0002.parquet",
+            "sha256": "7aeee964d8e0e34c31c9abbf43035159ba118475576b8e114a01b401fa578175"
+          },
+          {
+            "path": "section/train/0003.parquet",
+            "sha256": "1d4b498f89ee6ffe36b18b8e5ce03a74cf01b16279de97f26de074421d8bcea3"
+          },
+          {
+            "path": "section/train/0004.parquet",
+            "sha256": "b46f6df0703c2840ffb65abada953fad9dd9041f5293b6d9c7d454c793df24a3"
+          }
+        ],
+        "validation": [
+          {
+            "path": "section/validation/0000.parquet",
+            "sha256": "118ab3453ef928a86bc51e790d36245225b830629512384388275261a0b7cd8a"
+          }
+        ],
+        "test": [
+          {
+            "path": "section/test/0000.parquet",
+            "sha256": "2a3a6a3c5d2afb7eb7839d0fc941cca45b2dce1f4ec798e6bfa79682f2c62c32"
+          }
+        ]
+      }
+    },
+    "field": "article (abstract ignored)",
+    "tokenizer_tag": "opt",
+    "tokenizer": {
+      "class": "GPT2TokenizerFast",
+      "name_or_path": "$JENGA_AE_DIR/checkpoints/opt-1.3b",
+      "vocab_size": 50265,
+      "len": 50265,
+      "bos_token_id": 2,
+      "eos_token_id": 2,
+      "transformers": "4.45.2",
+      "tokenizers": "0.20.1",
+      "sha256_vocab.json": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab",
+      "sha256_merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "sha256_tokenizer_config.json": "d1e4185b43a0a06421ab7218d5c1a775350bd13024507b34fbed25dcf6c14c6b"
+    },
+    "selection_seed": 1234,
+    "created_utc": "2026-12-21T00:14:24.197575+00:00",
+    "script": "scripts/prep_pubmed.py",
+    "script_sha256": "0502186b45f8c941ef94d249d00c34d0afb0d29dcef994546706cbfe9f952538",
+    "boundary_handling": "[BOS] d1 [EOS] d2 [EOS] ... ; each doc tokenised with add_special_tokens=False (equivalent to the authors' tokenizer(eos.join(texts)))",
+    "packing": "consecutive fixed-length chunks of the stream, no padding, incomplete tail dropped"
+  },
+  "cross_split_overlap": {
+    "train&validation": 3,
+    "train&test": 6,
+    "validation&test": 1,
+    "empty_articles": {
+      "train": 2816,
+      "validation": 2,
+      "test": 0
+    }
+  },
+  "splits": {
+    "train": {
+      "n_docs": 119924,
+      "n_tokens": 483209505,
+      "mean": 4029.297763583603,
+      "std": 4111.017671817106,
+      "min": 0,
+      "max": 395780,
+      "percentiles": {
+        "p1": 0.0,
+        "p5": 820.0,
+        "p10": 1209.0,
+        "p25": 1919.0,
+        "p50": 3313.0,
+        "p75": 5174.0,
+        "p90": 7530.0,
+        "p95": 9422.849999999991,
+        "p99": 14852.0
+      },
+      "frac_docs_gt_4096": 0.3779477002101331,
+      "frac_docs_gt_8192": 0.07836629865581535,
+      "frac_tokens_in_docs_gt_4096": 0.6530065690657306,
+      "frac_tokens_in_docs_gt_8192": 0.23504183552846297,
+      "histogram_edges": [
+        0,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        1000000000
+      ],
+      "histogram_counts": [
+        4602,
+        3851,
+        24639,
+        41493,
+        35938,
+        8565,
+        691,
+        145
+      ],
+      "n_docs_in_split": 119924,
+      "n_docs_tokenized_for_stats": 119924
+    },
+    "validation": {
+      "n_docs": 6633,
+      "n_tokens": 27529549,
+      "mean": 4150.3918287351125,
+      "std": 6192.362196242783,
+      "min": 12,
+      "max": 408060,
+      "percentiles": {
+        "p1": 403.0,
+        "p5": 1063.6,
+        "p10": 1326.4,
+        "p25": 1996.0,
+        "p50": 3351.0,
+        "p75": 5193.0,
+        "p90": 7454.8,
+        "p95": 9349.199999999997,
+        "p99": 14220.120000000003
+      },
+      "frac_docs_gt_4096": 0.3860998040102518,
+      "frac_docs_gt_8192": 0.07538067239559777,
+      "frac_tokens_in_docs_gt_4096": 0.6548923485815187,
+      "frac_tokens_in_docs_gt_8192": 0.2346611272127996,
+      "histogram_edges": [
+        0,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        1000000000
+      ],
+      "histogram_counts": [
+        82,
+        207,
+        1442,
+        2341,
+        2061,
+        456,
+        34,
+        10
+      ],
+      "n_docs_in_split": 6633,
+      "n_docs_tokenized_for_stats": 6633
+    },
+    "test": {
+      "n_docs": 6658,
+      "n_tokens": 27169890,
+      "mean": 4080.7885250826075,
+      "std": 3599.5751958450296,
+      "min": 35,
+      "max": 118127,
+      "percentiles": {
+        "p1": 491.98000000000013,
+        "p5": 1052.85,
+        "p10": 1332.0,
+        "p25": 2011.0,
+        "p50": 3341.0,
+        "p75": 5170.5,
+        "p90": 7459.200000000001,
+        "p95": 9360.15,
+        "p99": 14940.49000000007
+      },
+      "frac_docs_gt_4096": 0.3792430159206969,
+      "frac_docs_gt_8192": 0.07494743166115951,
+      "frac_tokens_in_docs_gt_4096": 0.6425127227235737,
+      "frac_tokens_in_docs_gt_8192": 0.22136714576319594,
+      "histogram_edges": [
+        0,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        1000000000
+      ],
+      "histogram_counts": [
+        68,
+        237,
+        1410,
+        2418,
+        2026,
+        449,
+        42,
+        8
+      ],
+      "n_docs_in_split": 6658,
+      "n_docs_tokenized_for_stats": 6658
+    }
+  }
+}

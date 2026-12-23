@@ -1,0 +1,8 @@
+Fake cluster environment isolated. Real module settings unchanged.
+..                                                                       [100%]
+2 passed, 32 deselected in 0.12s
+CPU checks: 1643530
+GPU smoke: 1643531
+After completion: sacct -j 1643530,1643531 --format=JobID,JobName,State,ExitCode,Elapsed,MaxRSS
+Logs: $WORK_ROOT/slurm_logs/cpu-checks-1643530.out and $WORK_ROOT/slurm_logs/smoke-gpu-1643531.out
+Stop after smoke. Return logs using WARWICK_INSTRUCTIONS.md step 7.

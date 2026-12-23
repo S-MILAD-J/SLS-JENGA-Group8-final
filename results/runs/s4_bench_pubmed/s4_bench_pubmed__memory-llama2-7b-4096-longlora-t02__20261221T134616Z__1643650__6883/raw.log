@@ -1,0 +1,8 @@
+[run] experiment_id=s4_bench_pubmed__memory-llama2-7b-4096-longlora-t02__20261221T134616Z__1643650__6883
+[run] dir=$WORK_ROOT/runs/s4_bench_pubmed/s4_bench_pubmed__memory-llama2-7b-4096-longlora-t02__20261221T134616Z__1643650__6883
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|#####     | 1/2 [00:04<00:04,  4.06s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:05<00:00,  2.55s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:05<00:00,  2.78s/it]
+[step 0 warmup] loss=4.1047 fwd=693.5 bwd=695.8 opt=30.9 wall=1440.7 ms | after-fwd=39.67 peak=39.70 reserved=40.65 GiB
+[step 1 warmup] loss=4.2462 fwd=522.1 bwd=682.4 opt=0.5 wall=1205.2 ms | after-fwd=39.74 peak=39.77 reserved=41.14 GiB
+[step 2] loss=2.8845 fwd=527.2 bwd=685.3 opt=0.5 wall=1213.2 ms | after-fwd=39.74 peak=39.77 reserved=41.14 GiB
+[step 3] loss=1.9701 fwd=526.8 bwd=685.7 opt=0.5 wall=1213.2 ms | after-fwd=39.74 peak=39.77 reserved=41.14 GiB
+[step 4] loss=2.7338 fwd=531.5 bwd=683.8 opt=0.5 wall=1216.0 ms | after-fwd=39.74 peak=39.77 reserved=41.14 GiB

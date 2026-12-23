@@ -1,0 +1,7 @@
+{
+  "experiment_id": "s2_upstream_verbatim__memory-llama2-8192-base-t01__20261221T133358Z__1643637__8d8c",
+  "status": "oom",
+  "updated_utc": "2026-12-21T13:34:24.276490+00:00",
+  "error": "RuntimeError: CUDA out of memory (authors' script)",
+  "duration_s": 26.002456
+}
