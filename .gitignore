@@ -1,0 +1,9 @@
+configs/cluster.env
+__pycache__/
+.pytest_cache/
+*.zip
+/runs/
+/data/
+/logs/
+/slurm_logs/
+/results_local/
